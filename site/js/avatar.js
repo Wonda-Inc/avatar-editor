@@ -10,6 +10,7 @@ import {
   applyAgeProportions,
   applyGownKit,
   captureAgeRig,
+  OUTFIT_KITS,
   postureState,
 } from "./body.js";
 import { FaceIdle } from "./face-idle.js";
@@ -142,7 +143,51 @@ export async function fetchBase64Slice(u, a, b) {
   }
 }
 
-export async function fetchAvatarGlb(s) {
+// Decoded .glb bytes per URL (avatars and kits). Hairstyle, outfit, beard, glasses and face-shape changes rebuild the
+// avatar from its file, plus a kit for outfits; without this cache every rebuild decoded the base64 and gunzipped the
+// files again (about a fifth of a rebuild), and refetched avatars that live on Wonda's server. A small LRU: kits are
+// reused on every rebuild, avatars while they are the current preset (a few MB each).
+const GLB_CACHE_MAX = 14;
+const glbBufferCache = new Map();
+
+function cachedGlb(key, make) {
+  let p = glbBufferCache.get(key);
+  if (p) {
+    glbBufferCache.delete(key); // most recently used goes last
+    glbBufferCache.set(key, p);
+  } else {
+    p = make();
+    glbBufferCache.set(key, p);
+    p.catch(() => {
+      if (glbBufferCache.get(key) === p) {
+        glbBufferCache.delete(key);
+      }
+    });
+    while (glbBufferCache.size > GLB_CACHE_MAX) {
+      glbBufferCache.delete(glbBufferCache.keys().next().value);
+    }
+  }
+  // a copy for each parse: GLTFLoader's attributes are views on the buffer, and the Lab edits some in place
+  return p.then((b) => b.slice(0));
+}
+
+export function fetchAvatarGlb(s) {
+  return cachedGlb(s, () => decodeAvatarGlb(s));
+}
+
+// A plain .glb by URL (the avatars on Wonda's content server, a dropped file).
+export function fetchPlainGlb(s) {
+  return cachedGlb(s, () =>
+    fetch(s).then((r) => {
+      if (!r.ok) {
+        throw new Error("HTTP " + r.status);
+      }
+      return r.arrayBuffer();
+    }),
+  );
+}
+
+async function decodeAvatarGlb(s) {
   let [u, h] = s.split("#");
   let m = h && /^r=(\d+)-(\d+)$/.exec(h);
   if (!gzipPayloadCache[s]) {
@@ -162,7 +207,54 @@ export async function fetchAvatarGlb(s) {
   return await new Response(
     new Blob([t]).stream().pipeThrough(new DecompressionStream("gzip")),
   ).arrayBuffer();
-} /* Outfit options for any avatar (hospital gown, doctor): applyGownKit swaps the avatar's body and
+}
+
+// After an avatar has been on screen for a few seconds: download and decode, in idle time, the kits a switch of that
+// sex may need (hair, outfits, glasses, beards), so the first hairstyle or outfit change does not wait for a
+// 0.5-3.5 MB file. Parsing stays lazy (it happens on first use, as before). Once per sex per page; the delay keeps
+// users who jump straight to another preset from downloading the kits of a sex they don't use.
+const prefetchedSexes = new Set();
+let prefetchTimer = 0;
+
+function prefetchKits() {
+  clearTimeout(prefetchTimer);
+  prefetchTimer = setTimeout(prefetchKitsNow, 4000);
+}
+
+function prefetchKitsNow() {
+  const male = !!(state.flags && state.flags.male);
+  const key = male ? "m" : "f";
+  if (prefetchedSexes.has(key)) {
+    return;
+  }
+  prefetchedSexes.add(key);
+  const urls = [male ? "kits/hair_male.json" : "kits/hair_female.json"];
+  for (const k of Object.values(OUTFIT_KITS)) {
+    urls.push(male ? k.male : k.female);
+  }
+  urls.push("kits/glasses.json");
+  if (male) {
+    urls.push("kits/beard_male.json");
+  }
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+  const next = () => {
+    const u = urls.shift();
+    if (!u) {
+      return;
+    }
+    // with a timeout: the render loop can keep the browser from ever being idle
+    idle(
+      () => {
+        fetchAvatarGlb(u)
+          .catch(() => {})
+          .then(next);
+      },
+      { timeout: 2000 },
+    );
+  };
+  next();
+}
+/* Outfit options for any avatar (hospital gown, doctor): applyGownKit swaps the avatar's body and
   clothes for the shared outfit kit of its gender while the avatar loads, before the Lab sets it up,
   so body size, pregnancy, child stages, colours and export treat it like any outfit. */
 
@@ -171,7 +263,7 @@ export async function loadAvatar(s, e) {
   try {
     let __g = /\.json(#|$)|\/_blob\//i.test(s)
       ? await gltfLoader.parseAsync(await fetchAvatarGlb(s), "")
-      : await gltfLoader.loadAsync(s);
+      : await gltfLoader.parseAsync(await fetchPlainGlb(s), /^https?:/i.test(s) ? s.slice(0, s.lastIndexOf("/") + 1) : "");
     state.facesMode = true;
     state.faces = null;
     await applyFaceShape(__g);
@@ -200,6 +292,7 @@ export async function loadAvatar(s, e) {
         " · single-mesh file: skin, hair, wrinkle and pregnancy edits unavailable";
     }
     setStatus("");
+    prefetchKits();
   } catch (t) {
     setStatus("Could not load " + e + ": " + t.message);
   }

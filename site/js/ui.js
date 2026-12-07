@@ -23,6 +23,7 @@ import { DEFAULT_SETTINGS, applyStageAge, isChildStage, outfitAllowed, outfitRea
 import { applyBeard, drawEyes } from "./textures.js";
 import { byId, setWhy } from "./util.js";
 import { setBrows } from "./faces.js";
+import { outfitColours } from "./outfit-colour.js";
 
 export function setStatus(s) {
   byId("status").textContent = s;
@@ -51,7 +52,58 @@ export function syncFaceButtons() {
     );
 }
 
+// Outfit colourways (7 Dec 2026): swatches for the current outfit kit, none for outfits without colourways.
+function syncOutfitColours() {
+  const row = byId("row-outfitcolour");
+  if (!row) {
+    return;
+  }
+  const list = outfitColours();
+  if (!list) {
+    row.hidden = true;
+    row.dataset.for = "";
+    if (state.settings.outfitColour) {
+      state.settings.outfitColour = "";
+    }
+    return;
+  }
+  const box = byId("outfit-swatches");
+  if (row.dataset.for !== state.settings.outfit) {
+    row.dataset.for = state.settings.outfit;
+    box.replaceChildren(
+      ...list.map((c) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "sw";
+        b.dataset.ocolour = c.id;
+        b.style.setProperty("--c", c.hex);
+        b.title = c.label;
+        b.setAttribute("aria-label", c.label + (c.id ? "" : " (the outfit's own colour)"));
+        b.onclick = () => {
+          if ((state.settings.outfitColour || "") === c.id) {
+            return;
+          }
+          state.settings.outfitColour = c.id;
+          syncControls();
+          applySettings();
+        };
+        return b;
+      }),
+    );
+  }
+  row.hidden = false;
+  const cur = list.find((c) => c.id === (state.settings.outfitColour || "")) || list[0];
+  box.querySelectorAll("[data-ocolour]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ocolour === cur.id)));
+  byId("outfitcolour-name").textContent = "· " + cur.label;
+}
+
+function syncSexButtons() {
+  const v = byId("sex") ? byId("sex").value : "";
+  document.querySelectorAll("[data-sexf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sexf === v)));
+}
+
 export function syncControls() {
+  syncSexButtons();
   if (byId("p-preg")) {
     syncFaceButtons();
     byId("p-preg").value = state.settings.pregnancy;
@@ -97,6 +149,7 @@ export function syncControls() {
       s.disabled = !!why;
       setWhy(s, why);
     });
+    syncOutfitColours();
     let og = document.querySelector("#row-outfit [role=group]");
     if (og) {
       og.style.gridTemplateColumns = "repeat(" + og.querySelectorAll("[data-outfit]:not([hidden])").length + ",1fr)";
@@ -187,6 +240,16 @@ export async function main() {
     }
   }
   fillSelect(byId("avatar"), s.avatars);
+  // Women / men filter as icon buttons (7 Dec 2026); the hidden select stays the source of truth (Undo/Redo, editor.js)
+  document.querySelectorAll("[data-sexf]").forEach((b) => {
+    b.onclick = () => {
+      const sel = byId("sex");
+      if (!sel || sel.value === b.dataset.sexf) return;
+      sel.value = b.dataset.sexf;
+      sel.onchange && sel.onchange();
+      syncSexButtons();
+    };
+  });
   if (byId("sex")) {
     byId("sex").onchange = () => {
       let v = byId("sex").value;
@@ -310,6 +373,7 @@ export async function main() {
           return;
         }
         state.settings.outfit = v;
+        state.settings.outfitColour = ""; // colourways belong to one outfit: a new outfit starts in its own colour
         if (!pregnancyAllowed()) {
           state.settings.pregnancy = 0; // no pregnancy with the doctor outfit
         }
@@ -477,8 +541,8 @@ export async function main() {
       byId("avatar").value = t.value;
     }
   }
-  if (s.note) {
-    byId("note").textContent = s.note;
+  if (s.note && byId("note")) {
+    byId("note").textContent = s.note; // the note is no longer shown (7 Dec 2026); the gown credit is in the Outfit tab
   }
   if (byId("avatar").value) {
     byId("avatar").onchange();

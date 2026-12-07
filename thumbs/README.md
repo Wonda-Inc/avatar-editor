@@ -11,6 +11,7 @@ sheets: `site/thumbs/*.webp` + `site/data/thumbs.js` (cell index per catalogue i
     for the "(preset)" face/hair tile when the preset's own item has no thumbnail), on the **real avatar files**:
     set `MDIR` to a folder of `<Avatar_Label>.json` ({"gz": base64 gzipped GLB}) made from the separate-mesh masters
     (`master` URLs in `scripts/rpm_library.json`; Male024's is in the master Google Sheet, column `path (master GLB)`).
+  - `OUTFITS=tshirt` renders only the listed outfits (default: all kits).
   - `LIMIT=n` renders the first n options only (to test framings). `NO_HEAD=1` skips the preset head shots.
   - About 6–12 s per thumbnail: run it in the background and poll.
 - `pack_thumbs.py <rawdir> ../site`: writes the sheets and `data/thumbs.js`. `_preset` renders map to the reference's

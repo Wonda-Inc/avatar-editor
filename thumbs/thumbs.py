@@ -101,7 +101,7 @@ with sync_playwright() as p:
         pg.evaluate(harness.pick('Male009' if sex == 'M' else 'Female010')); pg.wait_for_timeout(800); pg.wait_for_function(WAIT, timeout=90000); pg.wait_for_timeout(1200)
         d = os.path.join(out, f'{sex}_{sel}'); os.makedirs(d, exist_ok=True)
         if sel == 'outfit':
-            for o in ['gown', 'scrubs', 'nurse']:
+            for o in os.environ.get('OUTFITS', 'gown,scrubs,nurse,tshirt').split(','):
                 click(pg, f'[data-outfit={o}]'); idle(pg); shoot(pg, 'body', os.path.join(d, o + '.png')); print(job, o, flush=True)
             pg.close(); continue
         click(pg, '[data-hair="#523427"]', wait=False)           # one hair colour for every tile (colour is its own setting)

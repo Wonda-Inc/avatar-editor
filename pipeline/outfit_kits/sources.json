@@ -1,0 +1,42 @@
+{
+ "tshirt": {
+  "label": "T-shirt",
+  "note": "RPM tshirt-01 (white) + pants-casual-01 (black) + tennis-casual-02 (blue), same three assets at every size. Lab Thin/Medium/Large = RPM body shape 0/1/2 for both sexes (Lab Large matches shape 2 on trouser depth; women shape 3 is larger than any Lab size). Source: client NPC sheet (14S33LSU..., tab All NPCs + tags), master GLBs.",
+  "sources": {
+   "female": {
+    "thin": {
+     "client_npc_id": "052e32d0-a910-11f0-aa8b-eb10bc8eb15e",
+     "rpm_body_shape": 0,
+     "master_glb": "https://content.spaces.wondavr.com/content/052e32d0-a910-11f0-aa8b-eb10bc8eb15e/68ee67d70f9f862ffe821260_base-Morphs-noTextureAtlas.glb"
+    },
+    "medium": {
+     "client_npc_id": "f6a6e650-3e0f-11f0-8875-55fb7d466096",
+     "rpm_body_shape": 1,
+     "master_glb": "https://content.spaces.wondavr.com/content/f6a6e650-3e0f-11f0-8875-55fb7d466096/683ae19c0fd7e4abfd9e42bf_base-Morphs-noTextureAtlas.glb"
+    },
+    "large": {
+     "client_npc_id": "4f4412f0-7520-11f0-a29e-47ced93f2ad0",
+     "rpm_body_shape": 2,
+     "master_glb": "https://content.spaces.wondavr.com/content/4f4412f0-7520-11f0-a29e-47ced93f2ad0/6897457f4dd25e587866ef12_base-Morphs-noTextureAtlas.glb"
+    }
+   },
+   "male": {
+    "thin": {
+     "client_npc_id": "d0edea60-aed7-11f0-8296-d123f21cdaca",
+     "rpm_body_shape": 0,
+     "master_glb": "https://content.spaces.wondavr.com/content/d0edea60-aed7-11f0-8296-d123f21cdaca/68f81a86c794573238361165_base-Morphs-noTextureAtlas.glb"
+    },
+    "medium": {
+     "client_npc_id": "ff33d5c0-2895-11ef-a48e-63e43d4126ba",
+     "rpm_body_shape": 1,
+     "master_glb": "https://content.spaces.wondavr.com/content/ff33d5c0-2895-11ef-a48e-63e43d4126ba/66695b6e3e4908f3f8f9c479_base-Morphs-noTextureAtlas.glb"
+    },
+    "large": {
+     "client_npc_id": "d2031c30-632e-11f0-8cf5-cbdfc7b84684",
+     "rpm_body_shape": 2,
+     "master_glb": "https://content.spaces.wondavr.com/content/d2031c30-632e-11f0-8cf5-cbdfc7b84684/68792a8220c037181279a817_base-Morphs-noTextureAtlas.glb"
+    }
+   }
+  }
+ }
+}

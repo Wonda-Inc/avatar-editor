@@ -61,14 +61,89 @@ function caption(o) {
   return cap;
 }
 
+// Presets: group tabs (Elie, 7 Dec 2026): All · Healthcare · Business · Everyday, real tabs over the preset grid (from
+// the preset list's groups). A search looks through every group (the All tab is shown while the box has text).
+let presetGroup = "";
+function buildGroupTabs(sel, q) {
+  const box = byId("preset-groups");
+  if (!box) return;
+  const labels = [...sel.children].filter((n) => n.tagName === "OPTGROUP").map((n) => n.label);
+  if (presetGroup && !labels.includes(presetGroup)) presetGroup = "";
+  const cur = q ? "" : presetGroup;
+  const all = ["", ...labels];
+  box.replaceChildren(
+    ...all.map((l, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.id = "ptab-" + i;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-controls", "tiles-avatar");
+      b.textContent = l ? l.replace(/ clothes$/i, "") : "All";
+      b.title = l ? l + " presets" : "All presets";
+      b.setAttribute("aria-selected", String(l === cur));
+      b.tabIndex = l === cur ? 0 : -1;
+      b.onclick = () => {
+        if (byId("preset-search")) byId("preset-search").value = "";
+        presetGroup = l;
+        build("avatar");
+      };
+      b.onkeydown = (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const k = (i + d + all.length) % all.length;
+        byId("ptab-" + k) && byId("ptab-" + k).click();
+        byId("ptab-" + k) && byId("ptab-" + k).focus(); // keyboard: focus follows the tab (the list is rebuilt)
+      };
+      return b;
+    }),
+  );
+  const g = byId("tiles-avatar");
+  if (g) g.setAttribute("aria-labelledby", "ptab-" + all.indexOf(cur));
+}
+
+// Preset search (7 Dec 2026): name + internal id + group + outfit + role words + sex, each typed word must start a
+// word of that text ("doc" finds the doctors, "man" does not find "woman").
+const OUTFIT_WORDS = {
+  "white coat": "doctor physician clinician medical healthcare hospital clinic lab coat gloves",
+  suit: "business formal office executive professional",
+  shirt: "business office professional work",
+  hoodie: "casual student teen young",
+  "tee-shirt": "t-shirt tshirt tee casual",
+  pullover: "sweater jumper casual",
+  sweatshirt: "sweater jumper casual",
+  "teddy jacket": "jacket bomber varsity casual",
+  "puffer coat": "coat jacket winter outdoor",
+  "long coat": "coat jacket winter outdoor",
+};
+function searchText(o) {
+  const L = window.__LAB_LABELS && window.__LAB_LABELS.presets && window.__LAB_LABELS.presets[o.text];
+  let male = false;
+  try {
+    male = !!JSON.parse(o.dataset.flags || "{}").male;
+  } catch {}
+  const grp = (o.parentElement && o.parentElement.label) || "";
+  return [o.label, o.text.replace(/[_-]/g, " "), grp, L && L.outfit, L && OUTFIT_WORDS[L.outfit], male ? "man men male" : "woman women female"]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function matches(o, q) {
+  const h = searchText(o);
+  return q.split(/\s+/).every((w) => new RegExp("(^|[^a-z0-9])" + esc(w)).test(h));
+}
+
 function build(id) {
   const sel = byId(id), P = PICKERS[id], grid = byId("tiles-" + id);
   if (!sel || !grid) return;
   const q = id === "avatar" && byId("preset-search") ? byId("preset-search").value.trim().toLowerCase() : "";
+  const only = id === "avatar" && !q ? presetGroup : "";
+  if (id === "avatar") buildGroupTabs(sel, q);
   const frag = document.createDocumentFragment();
   let section = null;
   const addTile = (o) => {
-    if (q && !(o.label + " " + o.text).toLowerCase().includes(q)) return;
+    if (q && !(id === "avatar" ? matches(o, q) : (o.label + " " + o.text).toLowerCase().includes(q))) return;
     const b = document.createElement("button");
     b.type = "button";
     b.className = "tile pick " + P.shape;
@@ -90,6 +165,7 @@ function build(id) {
   };
   for (const node of sel.children) {
     if (node.tagName === "OPTGROUP") {
+      if (only && node.label !== only) continue;
       const kids = [...node.children];
       if (P.groups) {
         const h = document.createElement("h4");
@@ -100,13 +176,21 @@ function build(id) {
         section = g;
         kids.forEach(addTile);
         section = null;
-        if (g.children.length) frag.append(h, g);
+        if (g.children.length) frag.append(...(only ? [g] : [h, g])); // one group shown: its tab is the heading
       } else {
         kids.forEach(addTile);
       }
     } else {
       addTile(node);
     }
+  }
+  if (id === "avatar" && q && !frag.querySelector("button")) {
+    // nothing found: say where outfits are (any preset can wear them)
+    const outfits = [...document.querySelectorAll("#row-outfit [data-outfit] .tn")].slice(1).map((t) => t.textContent);
+    const p = document.createElement("p");
+    p.className = "hint search-empty";
+    p.textContent = `No preset matches "${q}". ` + (outfits.length ? `Outfits (${outfits.join(", ")}) fit every preset: pick a preset, then the Outfit tab.` : "");
+    frag.appendChild(p);
   }
   grid.replaceChildren(frag);
   grid.classList.toggle("grouped", !!P.groups);
@@ -151,6 +235,15 @@ export function initTiles() {
     grid.setAttribute("role", "group");
     grid.setAttribute("aria-label", sel.getAttribute("aria-label") || id);
     (sel.closest(".avrow") || sel).after(grid);
+    if (id === "avatar") {
+      const tabs = document.createElement("div");
+      tabs.id = "preset-groups";
+      tabs.className = "ptabs";
+      tabs.setAttribute("role", "tablist");
+      tabs.setAttribute("aria-label", "Preset groups");
+      grid.before(tabs);
+      grid.setAttribute("role", "tabpanel");
+    }
     sel.classList.add("as-tiles");
     new MutationObserver(() => build(id)).observe(sel, { childList: true, subtree: true });
     sel.addEventListener("change", sync);

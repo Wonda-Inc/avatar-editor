@@ -144,6 +144,9 @@ export const OUTFIT_KITS = {
   gown: { female: "kits/gown_female.json", male: "kits/gown_male.json", label: "hospital gown", ownBodyMap: true },
   scrubs: { female: "kits/scrubs_female.json", male: "kits/scrubs_male.json", label: "doctor outfit", ownBodyMap: false },
   nurse: { female: "kits/nurse_female.json", male: "kits/nurse_male.json", label: "nurse outfit", ownBodyMap: false, skinShade: true },
+  // 7 Dec 2026: first everyday outfit kit (RPM tshirt-01 + pants-casual-01 + tennis-casual-02, real Thin/Medium/Large;
+  // built by pipeline/outfit_kits/build_outfit_kit.py). All ages and pregnancy allowed.
+  tshirt: { female: "kits/tshirt_female.json", male: "kits/tshirt_male.json", label: "T-shirt outfit", ownBodyMap: true },
 };
 
 export function outfitKit() {

@@ -3,6 +3,7 @@
 
 import * as THREE from "../vendor/three-r187.js";
 import { state } from "./state.js";
+import { applyOutfitColour } from "./outfit-colour.js";
 import {
   applySizeTargets,
   deformClothesPregnancy,
@@ -655,4 +656,5 @@ export function applySettings() {
   if (state.perso) {
     state.perso.set(state.settings);
   }
+  applyOutfitColour();
 }

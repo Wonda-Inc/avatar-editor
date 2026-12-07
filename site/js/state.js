@@ -18,6 +18,8 @@ export const DEFAULT_SETTINGS = {
   hairStyle: "",
   beardStyle: "",
   glasses: "",
+  // outfit colourway id ("" = the kit's own colour); see OUTFIT_COLOURS and js/outfit-colour.js
+  outfitColour: "",
   // faces test copy: face shape (source id), brows (source id), lip colour ("" own, "natural", "plum", "red")
   faceShape: "",
   brows: "",
@@ -64,6 +66,33 @@ export function isChildStage() {
 // Pregnancy: teen, adult and mid-life (Elie, 4 Dec 2026: a teen pregnancy is a real clinical case; none when elderly).
 export const PREGNANCY_STAGES = ["teen", "adult", "middle"];
 export const ADULT_ONLY_OUTFITS = ["scrubs", "nurse"];
+
+// Outfit colourways (7 Dec 2026): per outfit kit, the swatches of the Outfit tab. id "" = the kit's own texture; the
+// others tint it at runtime (js/outfit-colour.js). hex = the colour of the fabric's lit areas.
+//   parts: the outfit meshes that take the colour. keepNeutral: white / grey / black texels keep their own colour
+//   (the nurse's white undershirt, zip, seams), only saturated fabric is tinted.
+export const OUTFIT_COLOURS = {
+  tshirt: {
+    parts: ["Wolf3D_Outfit_Top"],
+    colours: [
+      { id: "", label: "White", hex: "#e9ecef" },
+      { id: "black", label: "Black", hex: "#26272a" },
+      { id: "navy", label: "Navy", hex: "#2e4268" },
+      { id: "green", label: "Dark green", hex: "#1d3a3f" }, // Woman 003's own T-shirt colour (#183135, flat)
+      { id: "wine", label: "Wine", hex: "#7c2336" },
+    ],
+  },
+  nurse: {
+    parts: ["Wolf3D_Outfit_Top", "Wolf3D_Outfit_Bottom"],
+    keepNeutral: true,
+    colours: [
+      { id: "", label: "Navy", hex: "#2f4d86" },
+      { id: "ceil", label: "Ceil blue", hex: "#7aa6d6" },
+      { id: "green", label: "Green", hex: "#3f7f6e" },
+      { id: "wine", label: "Wine", hex: "#7a2a40" },
+    ],
+  },
+};
 
 export function outfitAllowed(o) {
   return !(isChildStage() && ADULT_ONLY_OUTFITS.includes(o || ""));

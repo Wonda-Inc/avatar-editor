@@ -24,6 +24,7 @@ The zip is the same wherever the Lab runs: saved through claude.ai's downloads f
 | `test/` | Headless test harness (Playwright + swiftshader) and one test per feature. |
 | `names-review/` | Client-facing names: `make_labels.py` builds `site/data/labels.js`; contact sheets and `NAMES.md`. |
 | `thumbs/` | Tools that render the picker thumbnails and pack them into sprite sheets. |
+| `pipeline/outfit_kits/` | Outfit kit builder (`build_outfit_kit.py`, RPM masters at Thin/Medium/Large → `site/kits/<id>_<sex>.json`) and `sources.json` (which client avatars each kit is built from). |
 | `anims/` | `extract_wonda_clips.py`: extracts the platform animations from the reference atlas avatars into `site/clips/wonda/`. |
 | `docs/CHANGELOG.md` | What changed, step by step, with the reasons and the artifact versions. |
 

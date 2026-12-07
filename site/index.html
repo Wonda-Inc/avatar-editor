@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Wonda Avatar Lab — faces test</title>
+<title>Wonda Avatar Lab (staging)</title>
+<meta name="claude:search" content="Avatar editor for Wonda simulation characters. Pick a preset, then change age, body size, face, hair, beard, glasses and outfit on a 3D model, preview animations and export a GLB with a thumbnail. Similar to a character creator.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -77,6 +78,18 @@
   .sw { width: 26px; height: 26px; flex: none; padding: 0; border-radius: 50%; background: var(--c); border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--line2); }
   .sw-orig { display: grid; place-items: center; background: var(--bg); color: var(--muted); }
   .sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+  #outfitcolour-name { font-weight: 400; color: var(--muted); }
+  .sexseg { display: flex; flex: none; border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; }
+  .sexseg button { min-width: 40px; min-height: 36px; padding: 0 8px; border: 0; background: var(--panel); color: var(--muted); display: grid; place-items: center; font-size: 12.5px; }
+  .sexseg button + button { border-left: 1px solid var(--line2); }
+  .sexseg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+  .ptabs { display: flex; margin-top: 12px; border-bottom: 1px solid var(--line2); }
+  .ptabs button { flex: 1; min-width: 0; min-height: 38px; padding: 8px 2px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .ptabs button:hover { color: var(--text); }
+  .ptabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  #tiles-avatar { padding-top: 12px; }
+  .credit { font-size: 11.5px; }
+  .search-empty { margin-top: 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { width: auto; border: 1px solid var(--line2); background: var(--panel); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; white-space: nowrap; min-height: 30px; }
   .chip:hover { border-color: var(--accent); }
@@ -167,7 +180,7 @@
 
 <div class="app">
   <header class="topbar">
-    <div class="brand"><h1>Wonda Avatar Lab</h1><span class="badge" title="Private staging copy of the Lab">Staging</span></div>
+    <div class="brand"><h1>Wonda Avatar Lab</h1><span class="badge" title="Team staging copy of the Lab (clients use the GitHub Pages version)">Staging</span></div>
     <div class="summary" id="summary" role="group" aria-label="Current avatar: click a chip to edit that part"></div>
     <div class="actions">
       <button id="undo" class="btn" type="button" disabled aria-keyshortcuts="Control+Z Meta+Z" title="Undo (Ctrl/Cmd+Z)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Undo</button>
@@ -198,10 +211,9 @@
         <h2>Presets</h2>
         <p class="hint">Start from a preset, then change anything in the other tabs.</p>
         <h3><label for="avatar">Preset</label></h3>
-        <div class="avrow"><input id="preset-search" class="search" type="search" placeholder="Search: hair, outfit, number…" aria-label="Search presets"><select id="sex" aria-label="Filter avatars by sex"><option value="">All</option><option value="f">Female</option><option value="m">Male</option></select><select id="avatar"></select></div>
+        <div class="avrow"><input id="preset-search" class="search" type="search" placeholder="Search: doctor, blonde, 013…" aria-label="Search presets"><div class="sexseg" role="group" aria-label="Show women, men or both"><button type="button" data-sexf="" aria-pressed="true" title="Women and men">All</button><button type="button" data-sexf="f" aria-pressed="false" title="Women" aria-label="Women"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10v5M5.5 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button type="button" data-sexf="m" aria-pressed="false" title="Men" aria-label="Men"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="9.5" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 6.5 14 2M10.5 2H14v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><select id="sex" class="as-tiles" aria-label="Filter avatars by sex" hidden><option value="">All</option><option value="f">Female</option><option value="m">Male</option></select><select id="avatar"></select></div>
         <p class="hint" id="preset-id"></p>
         <p class="hint">Picking another preset resets the other tabs, except age and outfit.</p>
-        <p class="note" id="note"></p>
       </section>
 
       <section role="tabpanel" id="panel-person" aria-labelledby="tab-person" hidden>
@@ -324,9 +336,11 @@
 
       <section role="tabpanel" id="panel-outfit" aria-labelledby="tab-outfit" hidden>
         <h2>Outfit</h2>
-        <p class="hint">The clinical outfits fit every avatar, in three body sizes (Person tab). More outfits will be added here.</p>
-        <div class="fxrow" id="row-outfit"><div class="tiles" role="group" aria-label="Outfit"><button type="button" class="tile" data-outfit="" aria-pressed="true"><span class="tn" id="preset-outfit">Preset outfit</span><span class="ts">From the preset</span></button><button type="button" class="tile" data-outfit="gown" aria-pressed="false"><span class="tn">Patient</span><span class="ts">Hospital gown</span></button><button type="button" class="tile" data-outfit="scrubs" aria-pressed="false"><span class="tn">Doctor</span><span class="ts">White coat, top, trousers, gloves</span></button><button type="button" class="tile" data-outfit="nurse" aria-pressed="false"><span class="tn">Nurse</span><span class="ts">Navy scrubs</span></button></div></div>
+        <p class="hint">These outfits fit every avatar, in three body sizes (Person tab). More outfits will be added here.</p>
+        <div class="fxrow" id="row-outfit"><div class="tiles" role="group" aria-label="Outfit"><button type="button" class="tile" data-outfit="" aria-pressed="true"><span class="tn" id="preset-outfit">Preset outfit</span><span class="ts">From the preset</span></button><button type="button" class="tile" data-outfit="gown" aria-pressed="false"><span class="tn">Patient</span><span class="ts">Hospital gown</span></button><button type="button" class="tile" data-outfit="scrubs" aria-pressed="false"><span class="tn">Doctor</span><span class="ts">White coat, top, trousers, gloves</span></button><button type="button" class="tile" data-outfit="nurse" aria-pressed="false"><span class="tn">Nurse</span><span class="ts">Scrubs in 4 colours</span></button><button type="button" class="tile" data-outfit="tshirt" aria-pressed="false"><span class="tn">T-shirt</span><span class="ts">Tee in 5 colours, black trousers, trainers</span></button></div></div>
+        <div class="fxrow" id="row-outfitcolour" hidden><h3>Colour <span class="muted" id="outfitcolour-name"></span></h3><div class="swatches" id="outfit-swatches" role="group" aria-label="Outfit colour"></div></div>
         <p class="hint">Greyed options say why. Choosing Child or Teen puts the preset's outfit back.</p>
+        <p class="hint credit">Patient outfit: legs and socks based on "ReadyPlayerMe - Beachgirls: Jenny" and "ReadyPlayerMe - Fantasy Girls: Charlotte" by anonim, CC BY 4.0.</p>
       </section>
     </aside>
 

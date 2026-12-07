@@ -2,7 +2,7 @@
 // Export menu. It drives the Lab only through the existing controls and functions: every control keeps
 // its id and its handler in ui.js.
 
-import { state } from "./state.js";
+import { state, OUTFIT_COLOURS } from "./state.js";
 import { loadAvatar } from "./avatar.js";
 import { applyAgeProportions } from "./body.js";
 import { recipeObject } from "./export.js";
@@ -170,7 +170,8 @@ function renderSummary() {
     }
   }
   add(hair.join(" · "), "hair");
-  add(pressedText("[data-outfit]") || "Outfit", "outfit");
+  const oc = ((OUTFIT_COLOURS[s.outfit || ""] || {}).colours || []).find((c) => c.id && c.id === (s.outfitColour || ""));
+  add((pressedText("[data-outfit]") || "Outfit") + (oc ? " · " + oc.label.toLowerCase() : ""), "outfit");
   const g = optionText("glasses"); // the preset's own glasses too
   if (g && !/^No glasses/.test(g)) {
     add(g, "face");

@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 _to_delete/
 out*/
+!pipeline/outfit_kits/

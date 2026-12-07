@@ -29,7 +29,7 @@ with sync_playwright() as p:
         pg.evaluate(harness.pick(who)); w(pg)
         for m in mods:
             sel = {'child': '[data-stage=child]', 'teen': '[data-stage=teen]', 'elderly': '[data-stage=elderly]', 'gown': '[data-outfit=gown]',
-                   'large': "[data-body='1']", 'glasses': None}.get(m)
+                   'large': "[data-body='1']", 'glasses': None}.get(m, f'[data-outfit={m}]' if m in ('scrubs', 'nurse', 'tshirt') else f'[data-ocolour={m}]' if m in ('navy', 'wine', 'green', 'black', 'ceil') else None)
             if sel: pg.evaluate("s=>document.querySelector(s).click()", sel); w(pg, 2500)
         n0 = pg.evaluate("window.__saved.length")
         pg.evaluate("document.querySelector('#export').click()")
@@ -40,5 +40,8 @@ with sync_playwright() as p:
         z = zipfile.ZipFile(io.BytesIO(data)); print(tag, sv['filename'], [(i.filename, i.file_size) for i in z.infolist()], 'testzip:', z.testzip())
         for i in z.infolist():
             if i.filename.endswith('.png'): open(f"{out}/{tag}_thumbnail.png", 'wb').write(z.read(i))
+            if i.filename.endswith('.glb'):  # 7 Dec 2026: sex in the recipe, matching the file name suffix
+                g = z.read(i); L = int.from_bytes(g[12:16], 'little'); rec = json.loads(g[20:20 + L])['asset']['extras']['wonda_avatar']
+                print('  recipe sex:', rec.get('sex'), '| name suffix ok:', i.filename.endswith('_' + str(rec.get('sex')) + '.glb'))
     b.close()
 print('errors:', errs[:5])
