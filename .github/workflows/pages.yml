@@ -16,14 +16,11 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Build the Pages site
@@ -32,11 +29,19 @@ jobs:
           cp -r site _site
           cp pages/manifest.js _site/data/manifest.js
           cp live/index.html _site/index.html
-          touch _site/.nojekyll
+          chmod -R a+rX _site
           node -e "global.window={};eval(require('fs').readFileSync('_site/data/manifest.js','utf8'));console.log(window.__LAB_MANIFEST.avatars.length+' avatars')"
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
