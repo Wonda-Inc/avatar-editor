@@ -45,6 +45,11 @@ LABROOT=../site MDIR=<folder of real avatar files> OUT=/tmp/dl python3 t_export_
 - The harness serves two stand-in bodies (Female010 / Male009) for every preset. Anything that depends on the preset's own meshes (glasses, outfit, hair colour, beard, export, thumbnail) needs real avatar files: set `MDIR` to a folder of `<Avatar_Label>.json` files (`{"gz": base64 gzipped GLB}`) made from the separate-mesh masters; `test/blobmap.json` maps avatar labels to the staging artifact's file ids.
 - Expected 404s in `t_full.py`: probes for optional hair and beard layer files.
 
+## GitHub Pages
+https://wonda-inc.github.io/avatar-editor/ is deployed by `.github/workflows/pages.yml` on every push to `main` (repo Settings > Pages > Source: "GitHub Actions"). It publishes `site/` with two files swapped:
+- `data/manifest.js` → `pages/manifest.js`: the same presets as the live Lab, loaded from their "path (master GLB)" links on Wonda's content server. Rebuild it with `python3 pages/make_manifest.py <export of the master sheet's first tab>` when presets change.
+- `index.html` → `live/index.html` (no "Staging" badge).
+
 ## Publishing
 - Staging first, live only with a go from the product owner (Elie).
 - Live = every file of `site/`, except `data/manifest.js` → `live/manifest.js` and `index.html` → `live/index.html`. Parse `live/manifest.js` as JavaScript before publishing (a stray quote broke the live Lab once). Details in `live/README.md`.

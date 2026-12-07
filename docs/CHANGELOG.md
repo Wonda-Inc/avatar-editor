@@ -133,3 +133,9 @@ Start any work on the new editor layout from here, not from `lab-src/` (see "Dif
 - Test: `test/t_export_download.py` (no claude.ai capability, catches the browser download and unpacks it).
 - Live Lab not updated (the claude.ai path is unchanged there; only the hint text differs).
 - Still needed for GitHub Pages: an avatar list pointing to the "path (master GLB)" links of the master sheet (Wonda's content server allows cross-site loading), and a deploy workflow.
+
+## 7 Dec, 11:50: GitHub Pages
+- Elie made the repo public and turned Pages on; the page showed the README because Pages served the repo root (the Lab is in `site/`).
+- `.github/workflows/pages.yml` deploys `site/` with `pages/manifest.js` and `live/index.html` (needs Settings > Pages > Source: "GitHub Actions").
+- `pages/manifest.js`, built by `pages/make_manifest.py` from `live/manifest.js` and the master sheet: the 44 presets stored as artifact files point to their "path (master GLB)" links (matched by library number; Female026 is "Female026_Sweatshirt" in the sheet); the 9 presets already in `site/avatars/` stay local. The 53 master files are byte-identical (MD5) to the avatar files used in every test so far.
+- Checked locally under `/avatar-editor/` with the avatars fetched from Wonda's content server: presets load (incl. Female026, Male024), Neutral plays, the export downloads the zip (.glb + thumbnail.png); only the expected 404 probes for optional hair layers.
