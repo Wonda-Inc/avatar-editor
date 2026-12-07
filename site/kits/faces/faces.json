@@ -1,0 +1,888 @@
+{
+ "note": "Faces kit (test copy). Face = head shape; skin = clean base per sex (reference tone) recoloured to the skin colour; brows and lip colour are layers.",
+ "base": {
+  "F": "kits/faces/base_female.png",
+  "M": "kits/faces/base_male.png"
+ },
+ "lipMask": "kits/faces/lipstick_mask.png",
+ "lipChannel": {
+  "plum": 0,
+  "red": 1,
+  "nude": 1,
+  "rose": 1,
+  "coral": 1,
+  "mauve": 1,
+  "brick": 1,
+  "berry": 1
+ },
+ "lipRef": 205.5,
+ "lips": {
+  "nude": [
+   184,
+   118,
+   106,
+   0.6,
+   1
+  ],
+  "rose": [
+   192,
+   90,
+   104,
+   0.7,
+   1
+  ],
+  "coral": [
+   222,
+   102,
+   86,
+   0.72,
+   1
+  ],
+  "mauve": [
+   146,
+   82,
+   96,
+   0.75,
+   1
+  ],
+  "brick": [
+   150,
+   58,
+   48,
+   0.8,
+   1
+  ],
+  "berry": [
+   122,
+   36,
+   62,
+   0.85,
+   0
+  ],
+  "plum": [
+   75,
+   29,
+   48,
+   0.92,
+   0
+  ],
+  "red": [
+   239,
+   48,
+   62,
+   0.92,
+   0
+  ]
+ },
+ "ownLips": {
+  "Female001": "plum",
+  "Female003": "plum",
+  "Female012": "plum",
+  "Female016": "plum",
+  "Female009": "red"
+ },
+ "faces": [
+  {
+   "id": "Female005",
+   "sex": "F",
+   "label": "Face 1 (Female005)",
+   "file": "kits/faces/heads/Female005.json"
+  },
+  {
+   "id": "Female009",
+   "sex": "F",
+   "label": "Face 2 (Female009)",
+   "file": "kits/faces/heads/Female009.json"
+  },
+  {
+   "id": "Female025",
+   "sex": "F",
+   "label": "Face 3 (Female025)",
+   "file": "kits/faces/heads/Female025.json"
+  },
+  {
+   "id": "Female022",
+   "sex": "F",
+   "label": "Face 4 (Female022)",
+   "file": "kits/faces/heads/Female022.json"
+  },
+  {
+   "id": "Female016",
+   "sex": "F",
+   "label": "Face 5 (Female016)",
+   "file": "kits/faces/heads/Female016.json"
+  },
+  {
+   "id": "Female008",
+   "sex": "F",
+   "label": "Face 6 (Female008)",
+   "file": "kits/faces/heads/Female008.json"
+  },
+  {
+   "id": "Male015",
+   "sex": "M",
+   "label": "Face 1 (Male015)",
+   "file": "kits/faces/heads/Male015.json"
+  },
+  {
+   "id": "Male008",
+   "sex": "M",
+   "label": "Face 2 (Male008)",
+   "file": "kits/faces/heads/Male008.json"
+  },
+  {
+   "id": "Male005",
+   "sex": "M",
+   "label": "Face 3 (Male005)",
+   "file": "kits/faces/heads/Male005.json"
+  },
+  {
+   "id": "Male007",
+   "sex": "M",
+   "label": "Face 4 (Male007)",
+   "file": "kits/faces/heads/Male007.json"
+  },
+  {
+   "id": "Male010",
+   "sex": "M",
+   "label": "Face 5 (Male010)",
+   "file": "kits/faces/heads/Male010.json"
+  },
+  {
+   "id": "Male018",
+   "sex": "M",
+   "label": "Face 6 (Male018)",
+   "file": "kits/faces/heads/Male018.json"
+  }
+ ],
+ "brows": [
+  {
+   "id": "Female001",
+   "sex": "F",
+   "file": "kits/faces/brows/Female001.png",
+   "colour": [
+    101,
+    69,
+    111
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "F10",
+   "label": "Brows of Female001 (+1 alike)"
+  },
+  {
+   "id": "Female002",
+   "sex": "F",
+   "file": "kits/faces/brows/Female020.png",
+   "colour": [
+    96,
+    60,
+    40
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F12",
+   "label": "Brows of Female020 (+6 alike)"
+  },
+  {
+   "id": "Female003",
+   "sex": "F",
+   "file": "kits/faces/brows/Female020.png",
+   "colour": [
+    119,
+    78,
+    52
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F12",
+   "label": "Brows of Female020 (+6 alike)"
+  },
+  {
+   "id": "Female004",
+   "sex": "F",
+   "file": "kits/faces/brows/Female020.png",
+   "colour": [
+    115,
+    72,
+    48
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F12",
+   "label": "Brows of Female020 (+6 alike)"
+  },
+  {
+   "id": "Female005",
+   "sex": "F",
+   "file": "kits/faces/brows/Female005.png",
+   "colour": [
+    139,
+    114,
+    101
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "F13",
+   "label": "Brows of Female005 (+2 alike)"
+  },
+  {
+   "id": "Female006",
+   "sex": "F",
+   "file": "kits/faces/brows/Female005.png",
+   "colour": [
+    82,
+    57,
+    47
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F13",
+   "label": "Brows of Female005 (+2 alike)"
+  },
+  {
+   "id": "Female007",
+   "sex": "F",
+   "file": "kits/faces/brows/Female020.png",
+   "colour": [
+    113,
+    85,
+    71
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F12",
+   "label": "Brows of Female020 (+6 alike)"
+  },
+  {
+   "id": "Female008",
+   "sex": "F",
+   "file": "kits/faces/brows/Female014.png",
+   "colour": [
+    142,
+    120,
+    111
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F07",
+   "label": "Brows of Female014 (+2 alike)"
+  },
+  {
+   "id": "Female009",
+   "sex": "F",
+   "file": "kits/faces/brows/Female009.png",
+   "colour": [
+    64,
+    44,
+    28
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "F02",
+   "label": "Brows of Female009 (+1 alike)"
+  },
+  {
+   "id": "Female010",
+   "sex": "F",
+   "file": "kits/faces/brows/Female023.png",
+   "colour": [
+    104,
+    63,
+    43
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F06",
+   "label": "Brows of Female023 (+4 alike)"
+  },
+  {
+   "id": "Female011",
+   "sex": "F",
+   "file": "kits/faces/brows/Female001.png",
+   "colour": [
+    162,
+    100,
+    73
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F10",
+   "label": "Brows of Female001 (+1 alike)"
+  },
+  {
+   "id": "Female012",
+   "sex": "F",
+   "file": "kits/faces/brows/Female012.png",
+   "colour": [
+    33,
+    19,
+    11
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "F04",
+   "label": "Brows of Female012"
+  },
+  {
+   "id": "Female013",
+   "sex": "F",
+   "file": "kits/faces/brows/Female013.png",
+   "colour": [
+    154,
+    106,
+    65
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "F11",
+   "label": "Brows of Female013"
+  },
+  {
+   "id": "Female014",
+   "sex": "F",
+   "file": "kits/faces/brows/Female014.png",
+   "colour": [
+    46,
+    28,
+    16
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "F07",
+   "label": "Brows of Female014 (+2 alike)"
+  },
+  {
+   "id": "Female015",
+   "sex": "F",
+   "file": "kits/faces/brows/Female023.png",
+   "colour": [
+    132,
+    76,
+    74
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F06",
+   "label": "Brows of Female023 (+4 alike)"
+  },
+  {
+   "id": "Female016",
+   "sex": "F",
+   "file": "kits/faces/brows/Female016.png",
+   "colour": [
+    11,
+    6,
+    2
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "F08",
+   "label": "Brows of Female016"
+  },
+  {
+   "id": "Female017",
+   "sex": "F",
+   "file": "kits/faces/brows/Female017.png",
+   "colour": [
+    163,
+    96,
+    70
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "F01",
+   "label": "Brows of Female017 (+1 alike)"
+  },
+  {
+   "id": "Female018",
+   "sex": "F",
+   "file": "kits/faces/brows/Female020.png",
+   "colour": [
+    115,
+    72,
+    48
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F12",
+   "label": "Brows of Female020 (+6 alike)"
+  },
+  {
+   "id": "Female019",
+   "sex": "F",
+   "file": "kits/faces/brows/Female019.png",
+   "colour": [
+    20,
+    10,
+    7
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "F03",
+   "label": "Brows of Female019"
+  },
+  {
+   "id": "Female020",
+   "sex": "F",
+   "file": "kits/faces/brows/Female020.png",
+   "colour": [
+    96,
+    64,
+    44
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "F12",
+   "label": "Brows of Female020 (+6 alike)"
+  },
+  {
+   "id": "Female021",
+   "sex": "F",
+   "file": "kits/faces/brows/Female023.png",
+   "colour": [
+    104,
+    63,
+    43
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F06",
+   "label": "Brows of Female023 (+4 alike)"
+  },
+  {
+   "id": "Female022",
+   "sex": "F",
+   "file": "kits/faces/brows/Female020.png",
+   "colour": [
+    101,
+    69,
+    49
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F12",
+   "label": "Brows of Female020 (+6 alike)"
+  },
+  {
+   "id": "Female023",
+   "sex": "F",
+   "file": "kits/faces/brows/Female023.png",
+   "colour": [
+    41,
+    24,
+    13
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "F06",
+   "label": "Brows of Female023 (+4 alike)"
+  },
+  {
+   "id": "Female024",
+   "sex": "F",
+   "file": "kits/faces/brows/Female005.png",
+   "colour": [
+    143,
+    102,
+    90
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F13",
+   "label": "Brows of Female005 (+2 alike)"
+  },
+  {
+   "id": "Female025",
+   "sex": "F",
+   "file": "kits/faces/brows/Female023.png",
+   "colour": [
+    65,
+    41,
+    30
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F06",
+   "label": "Brows of Female023 (+4 alike)"
+  },
+  {
+   "id": "Female026",
+   "sex": "F",
+   "file": "kits/faces/brows/Female009.png",
+   "colour": [
+    172,
+    127,
+    110
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F02",
+   "label": "Brows of Female009 (+1 alike)"
+  },
+  {
+   "id": "Female027",
+   "sex": "F",
+   "file": "kits/faces/brows/Female017.png",
+   "colour": [
+    163,
+    96,
+    70
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F01",
+   "label": "Brows of Female017 (+1 alike)"
+  },
+  {
+   "id": "Female028",
+   "sex": "F",
+   "file": "kits/faces/brows/Female028.png",
+   "colour": [
+    73,
+    31,
+    23
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "F09",
+   "label": "Brows of Female028"
+  },
+  {
+   "id": "Female029",
+   "sex": "F",
+   "file": "kits/faces/brows/Female014.png",
+   "colour": [
+    88,
+    57,
+    42
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "F07",
+   "label": "Brows of Female014 (+2 alike)"
+  },
+  {
+   "id": "Male001",
+   "sex": "M",
+   "file": "kits/faces/brows/Male001.png",
+   "colour": [
+    74,
+    44,
+    21
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "M03",
+   "label": "Brows of Male001 (+1 alike)"
+  },
+  {
+   "id": "Male002",
+   "sex": "M",
+   "file": "kits/faces/brows/Male003.png",
+   "colour": [
+    51,
+    29,
+    15
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "M11",
+   "label": "Brows of Male003 (+8 alike)"
+  },
+  {
+   "id": "Male003",
+   "sex": "M",
+   "file": "kits/faces/brows/Male003.png",
+   "colour": [
+    95,
+    59,
+    33
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "M11",
+   "label": "Brows of Male003 (+8 alike)"
+  },
+  {
+   "id": "Male004",
+   "sex": "M",
+   "file": "kits/faces/brows/Male020.png",
+   "colour": [
+    119,
+    88,
+    75
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "M08",
+   "label": "Brows of Male020 (+2 alike)"
+  },
+  {
+   "id": "Male005",
+   "sex": "M",
+   "file": "kits/faces/brows/Male005.png",
+   "colour": [
+    161,
+    131,
+    129
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "M01",
+   "label": "Brows of Male005"
+  },
+  {
+   "id": "Male006",
+   "sex": "M",
+   "file": "kits/faces/brows/Male006.png",
+   "colour": [
+    134,
+    114,
+    108
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "M02",
+   "label": "Brows of Male006"
+  },
+  {
+   "id": "Male007",
+   "sex": "M",
+   "file": "kits/faces/brows/Male007.png",
+   "colour": [
+    194,
+    174,
+    163
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "M07",
+   "label": "Brows of Male007"
+  },
+  {
+   "id": "Male008",
+   "sex": "M",
+   "file": "kits/faces/brows/Male003.png",
+   "colour": [
+    126,
+    113,
+    109
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "M11",
+   "label": "Brows of Male003 (+8 alike)"
+  },
+  {
+   "id": "Male009",
+   "sex": "M",
+   "file": "kits/faces/brows/Male003.png",
+   "colour": [
+    167,
+    93,
+    55
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "M11",
+   "label": "Brows of Male003 (+8 alike)"
+  },
+  {
+   "id": "Male010",
+   "sex": "M",
+   "file": "kits/faces/brows/Male003.png",
+   "colour": [
+    8,
+    2,
+    2
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "M11",
+   "label": "Brows of Male003 (+8 alike)"
+  },
+  {
+   "id": "Male011",
+   "sex": "M",
+   "file": "kits/faces/brows/Male003.png",
+   "colour": [
+    121,
+    74,
+    60
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "M11",
+   "label": "Brows of Male003 (+8 alike)"
+  },
+  {
+   "id": "Male012",
+   "sex": "M",
+   "file": "kits/faces/brows/Male012.png",
+   "colour": [
+    37,
+    20,
+    10
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "M06",
+   "label": "Brows of Male012"
+  },
+  {
+   "id": "Male013",
+   "sex": "M",
+   "file": "kits/faces/brows/Male013.png",
+   "colour": [
+    56,
+    33,
+    16
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "M10",
+   "label": "Brows of Male013 (+1 alike)"
+  },
+  {
+   "id": "Male014",
+   "sex": "M",
+   "file": "kits/faces/brows/Male014.png",
+   "colour": [
+    8,
+    6,
+    3
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "M05",
+   "label": "Brows of Male014"
+  },
+  {
+   "id": "Male015",
+   "sex": "M",
+   "file": "kits/faces/brows/Male003.png",
+   "colour": [
+    137,
+    101,
+    65
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "M11",
+   "label": "Brows of Male003 (+8 alike)"
+  },
+  {
+   "id": "Male016",
+   "sex": "M",
+   "file": "kits/faces/brows/Male020.png",
+   "colour": [
+    41,
+    22,
+    14
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "M08",
+   "label": "Brows of Male020 (+2 alike)"
+  },
+  {
+   "id": "Male017",
+   "sex": "M",
+   "file": "kits/faces/brows/Male001.png",
+   "colour": [
+    179,
+    134,
+    105
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "M03",
+   "label": "Brows of Male001 (+1 alike)"
+  },
+  {
+   "id": "Male018",
+   "sex": "M",
+   "file": "kits/faces/brows/Male018.png",
+   "colour": [
+    70,
+    43,
+    24
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "M09",
+   "label": "Brows of Male018"
+  },
+  {
+   "id": "Male019",
+   "sex": "M",
+   "file": "kits/faces/brows/Male003.png",
+   "colour": [
+    124,
+    74,
+    58
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "M11",
+   "label": "Brows of Male003 (+8 alike)"
+  },
+  {
+   "id": "Male020",
+   "sex": "M",
+   "file": "kits/faces/brows/Male020.png",
+   "colour": [
+    55,
+    29,
+    19
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "M08",
+   "label": "Brows of Male020 (+2 alike)"
+  },
+  {
+   "id": "Male021",
+   "sex": "M",
+   "file": "kits/faces/brows/Male013.png",
+   "colour": [
+    33,
+    19,
+    10
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "M10",
+   "label": "Brows of Male013 (+1 alike)"
+  },
+  {
+   "id": "Male022",
+   "sex": "M",
+   "file": "kits/faces/brows/Male022.png",
+   "colour": [
+    56,
+    46,
+    43
+   ],
+   "weak": false,
+   "pick": true,
+   "shape": "M12",
+   "label": "Brows of Male022"
+  },
+  {
+   "id": "Male023",
+   "sex": "M",
+   "file": "kits/faces/brows/Male003.png",
+   "colour": [
+    57,
+    33,
+    19
+   ],
+   "weak": false,
+   "pick": false,
+   "shape": "M11",
+   "label": "Brows of Male003 (+8 alike)"
+  }
+ ]
+}

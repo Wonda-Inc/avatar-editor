@@ -1,0 +1,931 @@
+[
+ {
+  "id": "Female001_Coat-puffer",
+  "sex": "F",
+  "role": "Patient_Young",
+  "outfit": "Coat-puffer",
+  "group": "Coats",
+  "hairStyle": "",
+  "hair": "Side Shave",
+  "col": "Black",
+  "corp": "1",
+  "params": {
+   "body": -1,
+   "hair": "#181818"
+  },
+  "flags": {
+   "pregnancy": true,
+   "noOriginalHair": true
+  }
+ },
+ {
+  "id": "Female012_Coat-long",
+  "sex": "F",
+  "role": "Patient_Adult",
+  "outfit": "Coat-long",
+  "group": "Coats",
+  "hairStyle": "",
+  "hair": "Ponytail-braids1",
+  "col": "Black",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female002_Hoodie",
+  "sex": "F",
+  "role": "Patient_Young",
+  "outfit": "Hoodie",
+  "group": "Hoodies",
+  "hairStyle": "",
+  "hair": "Mic-Wavy",
+  "col": "Brown",
+  "corp": "2",
+  "params": {
+   "body": 0
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female011_Hoodie",
+  "sex": "F",
+  "role": "Patient_Adult",
+  "outfit": "Hoodie",
+  "group": "Hoodies",
+  "hairStyle": "",
+  "hair": "Long+shaved",
+  "col": "Blonde",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Male001_Hoodie",
+  "sex": "M",
+  "role": "Patient_Young",
+  "outfit": "Hoodie",
+  "group": "Hoodies",
+  "hairStyle": "",
+  "hair": "Messy",
+  "col": "Black",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "male": true
+  }
+ },
+ {
+  "id": "Male002_Hoodie",
+  "sex": "M",
+  "role": "Patient_Young",
+  "outfit": "Hoodie",
+  "group": "Hoodies",
+  "hairStyle": "",
+  "hair": "Curly",
+  "col": "Brown",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male002_Hoodie.png"
+  }
+ },
+ {
+  "id": "Male003_Hoodie-large",
+  "sex": "M",
+  "role": "Patient_Young",
+  "outfit": "Hoodie-large",
+  "group": "Hoodies",
+  "hairStyle": "",
+  "hair": "Messy",
+  "col": "Black",
+  "corp": "2",
+  "params": {
+   "body": 0
+  },
+  "flags": {
+   "male": true
+  }
+ },
+ {
+  "id": "Female005_Pullover",
+  "sex": "F",
+  "role": "Patient_Old",
+  "outfit": "Pullover",
+  "group": "Pullovers",
+  "hairStyle": "",
+  "hair": "Bun",
+  "col": "Light brown",
+  "corp": "3",
+  "params": {
+   "body": 1,
+   "hair": "#ae8158"
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female007_Pullover-large",
+  "sex": "F",
+  "role": "Patient_Old",
+  "outfit": "Pullover-large",
+  "group": "Pullovers",
+  "hairStyle": "",
+  "hair": "Ponytail-braids",
+  "col": "Darkest brown",
+  "corp": "1",
+  "params": {
+   "body": -1,
+   "hair": "#2b1a0f"
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female008_Pullover",
+  "sex": "F",
+  "role": "Patient_Old",
+  "outfit": "Pullover",
+  "group": "Pullovers",
+  "hairStyle": "",
+  "hair": "Mid-Bob",
+  "col": "Chestnut",
+  "corp": "2",
+  "params": {
+   "body": 0,
+   "hair": "#764537"
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Male006_Pullover",
+  "sex": "M",
+  "role": "Patient_Old",
+  "outfit": "Pullover",
+  "group": "Pullovers",
+  "hairStyle": "",
+  "hair": "Side Part",
+  "col": "Dark brown",
+  "corp": "2",
+  "params": {
+   "body": 0,
+   "hair": "#523427"
+  },
+  "flags": {
+   "male": true
+  }
+ },
+ {
+  "id": "Male007_Pullover-large",
+  "sex": "M",
+  "role": "Patient_Old",
+  "outfit": "Pullover-large",
+  "group": "Pullovers",
+  "hairStyle": "",
+  "hair": "Short",
+  "col": "Dark brown",
+  "corp": "1",
+  "params": {
+   "body": -1,
+   "hair": "#523427"
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male007_Pullover-large.png"
+  }
+ },
+ {
+  "id": "Male012_Pullover",
+  "sex": "M",
+  "role": "Patient_Adult",
+  "outfit": "Pullover",
+  "group": "Pullovers",
+  "hairStyle": "",
+  "hair": "Curly",
+  "col": "Brown",
+  "corp": "3",
+  "params": {
+   "body": 1
+  },
+  "flags": {
+   "male": true
+  }
+ },
+ {
+  "id": "Male021_Pullover",
+  "sex": "M",
+  "role": "Patient_Adult",
+  "outfit": "Pullover",
+  "group": "Pullovers",
+  "hairStyle": "Male001",
+  "hair": "",
+  "col": "Ginger",
+  "corp": "1",
+  "params": {
+   "body": -1,
+   "hairStyle": "Male001"
+  },
+  "flags": {
+   "male": true,
+   "noOwnHair": true
+  }
+ },
+ {
+  "id": "Male005_Sweatshirt",
+  "sex": "M",
+  "role": "Patient_Old",
+  "outfit": "Sweatshirt",
+  "group": "Sweatshirts",
+  "hairStyle": "",
+  "hair": "Short",
+  "col": "Light brown",
+  "corp": "3",
+  "params": {
+   "body": 1,
+   "hair": "#ae8158"
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male005_Sweatshirt.png"
+  }
+ },
+ {
+  "id": "Male010_Sweatshirt",
+  "sex": "M",
+  "role": "Patient_Adult",
+  "outfit": "Sweatshirt",
+  "group": "Sweatshirts",
+  "hairStyle": "",
+  "hair": "Curly",
+  "col": "Brown",
+  "corp": "3",
+  "params": {
+   "body": 1
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male010_Sweatshirt.png"
+  }
+ },
+ {
+  "id": "Female004_Teddy",
+  "sex": "F",
+  "role": "Patient_Young",
+  "outfit": "Teddy",
+  "group": "Teddy jackets",
+  "hairStyle": "",
+  "hair": "Ponytail-Braids",
+  "col": "Black",
+  "corp": "2",
+  "params": {
+   "body": 0
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female006_Teddy",
+  "sex": "F",
+  "role": "Patient_Old",
+  "outfit": "Teddy",
+  "group": "Teddy jackets",
+  "hairStyle": "",
+  "hair": "Mid-Bob",
+  "col": "Black",
+  "corp": "3",
+  "params": {
+   "body": 1,
+   "hair": "#181818"
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Male004_Teddy",
+  "sex": "M",
+  "role": "Patient_Young",
+  "outfit": "Teddy",
+  "group": "Teddy jackets",
+  "hairStyle": "",
+  "hair": "Curly",
+  "col": "Black",
+  "corp": "2",
+  "params": {
+   "body": 0
+  },
+  "flags": {
+   "male": true
+  }
+ },
+ {
+  "id": "Male008_Teddy",
+  "sex": "M",
+  "role": "Patient_Old",
+  "outfit": "Teddy",
+  "group": "Teddy jackets",
+  "hairStyle": "",
+  "hair": "Side Part",
+  "col": "Black",
+  "corp": "3",
+  "params": {
+   "body": 1,
+   "hair": "#181818"
+  },
+  "flags": {
+   "male": true
+  }
+ },
+ {
+  "id": "Female003_Tee-shirt",
+  "sex": "F",
+  "role": "Patient_Young",
+  "outfit": "Tee-shirt",
+  "group": "Tee-shirts",
+  "hairStyle": "",
+  "hair": "Short-Pixie",
+  "col": "Black",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female010_Tee-shirt",
+  "sex": "F",
+  "role": "Patient_Adult",
+  "outfit": "Tee-shirt",
+  "group": "Tee-shirts",
+  "hairStyle": "",
+  "hair": "Mid-Bob",
+  "col": "Brown",
+  "corp": "2",
+  "params": {
+   "body": 0
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female025_Tee-shirt",
+  "sex": "F",
+  "role": "Patient_Adult",
+  "outfit": "Tee-shirt",
+  "group": "Tee-shirts",
+  "hairStyle": "",
+  "hair": "Mid-Afro2",
+  "col": "Jet black",
+  "corp": "1",
+  "params": {
+   "body": -1,
+   "hair": "#0b0704"
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female026_Tee-shirt",
+  "sex": "F",
+  "role": "Patient_Old",
+  "outfit": "Tee-shirt",
+  "group": "Tee-shirts",
+  "hairStyle": "",
+  "hair": "Mid-neutral",
+  "col": "Ash brown",
+  "corp": "3",
+  "params": {
+   "body": 1,
+   "hair": "#91785a"
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Male009_Tee-shirt",
+  "sex": "M",
+  "role": "Patient_Adult",
+  "outfit": "Tee-shirt",
+  "group": "Tee-shirts",
+  "hairStyle": "",
+  "hair": "Short",
+  "col": "Black",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male009_Tee-shirt.png"
+  }
+ },
+ {
+  "id": "Male011_Tee-shirt",
+  "sex": "M",
+  "role": "Patient_Adult",
+  "outfit": "Tee-shirt",
+  "group": "Tee-shirts",
+  "hairStyle": "",
+  "hair": "Short",
+  "col": "Black",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male011_Tee-shirt.png"
+  }
+ },
+ {
+  "id": "Male022_Tee-shirt",
+  "sex": "M",
+  "role": "Patient_Adult",
+  "outfit": "Tee-shirt",
+  "group": "Tee-shirts",
+  "hairStyle": "",
+  "hair": "",
+  "col": "Black",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male022_Tee-shirt.png"
+  }
+ },
+ {
+  "id": "Female009_Shirt",
+  "sex": "F",
+  "role": "Patient_Adult",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Short",
+  "col": "Black",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female017_Shirt",
+  "sex": "F",
+  "role": "Business",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Mid-Feathered",
+  "col": "Ginger",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female019_Shirt",
+  "sex": "F",
+  "role": "Business",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Mid-Bob",
+  "col": "Black",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female020_Shirt",
+  "sex": "F",
+  "role": "Business",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Ponytail-twin-buns",
+  "col": "Brown",
+  "corp": "2",
+  "params": {
+   "body": 0
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female021_Shirt",
+  "sex": "F",
+  "role": "Business",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Mid-Free",
+  "col": "Brown",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female022_Shirt",
+  "sex": "F",
+  "role": "Business",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Short-Afro",
+  "col": "Black",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female023_Shirt",
+  "sex": "F",
+  "role": "Business",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Long-Bob",
+  "col": "Brown",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female024_Shirt",
+  "sex": "F",
+  "role": "Patient_Adult",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Mid-Bob",
+  "col": "Brown",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female027_Shirt",
+  "sex": "F",
+  "role": "Business",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Long-wavy",
+  "col": "Grey",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female028_Shirt",
+  "sex": "F",
+  "role": "Business",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Long-Bun",
+  "col": "Ginger",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female029_Shirt",
+  "sex": "F",
+  "role": "Business",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Ponytail",
+  "col": "Brown",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Male018_Shirt",
+  "sex": "M",
+  "role": "Business",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Short",
+  "col": "Black",
+  "corp": "3",
+  "params": {
+   "body": 0,
+   "hair": "#181818"
+  },
+  "flags": {
+   "male": true
+  }
+ },
+ {
+  "id": "Male019_Shirt",
+  "sex": "M",
+  "role": "Business",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "Side Part",
+  "col": "Grey",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male019_Shirt.png"
+  }
+ },
+ {
+  "id": "Male023_Shirt",
+  "sex": "M",
+  "role": "Business",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "",
+  "col": "Brown",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male023_Shirt.png"
+  }
+ },
+ {
+  "id": "Male024_Shirt",
+  "sex": "M",
+  "role": "",
+  "outfit": "Shirt",
+  "group": "Shirts",
+  "hairStyle": "",
+  "hair": "",
+  "col": "",
+  "corp": "",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male024_Shirt.png"
+  }
+ },
+ {
+  "id": "Female018_Suit",
+  "sex": "F",
+  "role": "Business",
+  "outfit": "Suit",
+  "group": "Suits",
+  "hairStyle": "",
+  "hair": "Ponytail-braids3",
+  "col": "Brown",
+  "corp": "3",
+  "params": {
+   "body": 0
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Male017_Suit",
+  "sex": "M",
+  "role": "Business",
+  "outfit": "Suit",
+  "group": "Suits",
+  "hairStyle": "",
+  "hair": "Side Part",
+  "col": "Blonde",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "male": true
+  }
+ },
+ {
+  "id": "Male020_Suit",
+  "sex": "M",
+  "role": "Business",
+  "outfit": "Suit",
+  "group": "Suits",
+  "hairStyle": "",
+  "hair": "Short",
+  "col": "Blonde",
+  "corp": "2",
+  "params": {
+   "body": 0
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male020_Suit.png"
+  }
+ },
+ {
+  "id": "Female013_Scrub",
+  "sex": "F",
+  "role": "Doctor",
+  "outfit": "Scrub",
+  "group": "Scrubs (doctors)",
+  "hairStyle": "",
+  "hair": "Twin-Bob",
+  "col": "Blonde",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female014_Scrub",
+  "sex": "F",
+  "role": "Doctor",
+  "outfit": "Scrub",
+  "group": "Scrubs (doctors)",
+  "hairStyle": "",
+  "hair": "Ponytail-braids2",
+  "col": "Black",
+  "corp": "2",
+  "params": {
+   "body": 0
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female015_Scrub",
+  "sex": "F",
+  "role": "Doctor",
+  "outfit": "Scrub",
+  "group": "Scrubs (doctors)",
+  "hairStyle": "",
+  "hair": "Short-Pixie",
+  "col": "Ginger",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Female016_Scrub",
+  "sex": "F",
+  "role": "Doctor",
+  "outfit": "Scrub",
+  "group": "Scrubs (doctors)",
+  "hairStyle": "",
+  "hair": "Ponytail-braids3",
+  "col": "Black",
+  "corp": "3",
+  "params": {
+   "body": 1
+  },
+  "flags": {
+   "pregnancy": true
+  }
+ },
+ {
+  "id": "Male013_Scrub",
+  "sex": "M",
+  "role": "Doctor",
+  "outfit": "Scrub",
+  "group": "Scrubs (doctors)",
+  "hairStyle": "",
+  "hair": "Short",
+  "col": "Black",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "male": true
+  }
+ },
+ {
+  "id": "Male014_Scrub",
+  "sex": "M",
+  "role": "Doctor",
+  "outfit": "Scrub",
+  "group": "Scrubs (doctors)",
+  "hairStyle": "",
+  "hair": "Side Part",
+  "col": "Brown",
+  "corp": "3",
+  "params": {
+   "body": 1
+  },
+  "flags": {
+   "male": true
+  }
+ },
+ {
+  "id": "Male015_Scrub",
+  "sex": "M",
+  "role": "Doctor",
+  "outfit": "Scrub",
+  "group": "Scrubs (doctors)",
+  "hairStyle": "",
+  "hair": "Short",
+  "col": "Black",
+  "corp": "1",
+  "params": {
+   "body": -1
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male015_Scrub.png"
+  }
+ },
+ {
+  "id": "Male016_Scrub",
+  "sex": "M",
+  "role": "Doctor",
+  "outfit": "Scrub",
+  "group": "Scrubs (doctors)",
+  "hairStyle": "",
+  "hair": "Medium",
+  "col": "Black",
+  "corp": "2",
+  "params": {
+   "body": 0
+  },
+  "flags": {
+   "male": true,
+   "beardMap": "beards/Male016_Scrub.png"
+  }
+ }
+]

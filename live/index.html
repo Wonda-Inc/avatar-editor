@@ -1,0 +1,360 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wonda Avatar Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  /* Layout shell (editor v2, step 1): top bar, a tab rail, one panel per tab, the 3D preview with the
+     animation bar under it. Stacks on phones: preview, tabs, panel. */
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --line: #e1e5ea; --line2: #d5dae1; --text: #1c2430; --muted: #566070;
+    --accent: #2f5bd3; --accent-soft: #e8eefc; --accent-text: #1f46b8; --hover: #f1f3f6;
+    --stage: #c9ced8; --warn: #8a5a00; --badge: #b45309; --badge-line: #f0c48a; --shadow: rgba(20,30,50,.14);
+    --font-body: "Inter", system-ui, sans-serif; --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #14161c; --panel: #1d2028; --line: #343946; --line2: #424857; --text: #e9ebf1; --muted: #a3abbb; --accent: #8fa8ff; --accent-soft: #27304a; --accent-text: #c3d0ff; --hover: #262a34; --stage: #5d626d; --warn: #ffd98a; --badge: #f5b66b; --badge-line: #7a5528; --shadow: rgba(0,0,0,.5); color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #14161c; --panel: #1d2028; --line: #343946; --line2: #424857; --text: #e9ebf1; --muted: #a3abbb; --accent: #8fa8ff; --accent-soft: #27304a; --accent-text: #c3d0ff; --hover: #262a34; --stage: #5d626d; --warn: #ffd98a; --badge: #f5b66b; --badge-line: #7a5528; --shadow: rgba(0,0,0,.5); color-scheme: dark; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.45 var(--font-body); }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  select:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .app { display: flex; flex-direction: column; height: 100%; }
+
+  /* Top bar */
+  .topbar { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); background: var(--panel); border-bottom: 1px solid var(--line); position: relative; z-index: 5; }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  h1 { font: 600 16px/1.2 var(--font-head); margin: 0; white-space: nowrap; }
+  .badge { font-size: 11px; font-weight: 600; color: var(--badge); border: 1px solid var(--badge-line); border-radius: 6px; padding: 1px 6px; }
+  .summary { flex: 1; min-width: 220px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  /* summary: light, secondary; a click opens that part's tab */
+  .summary .chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; min-height: 0; padding: 2px 8px; font-size: 11.5px; color: var(--muted); background: var(--bg); border-color: transparent; }
+  .summary .chip:hover { color: var(--text); border-color: var(--line2); }
+  .actions { display: flex; gap: 8px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line2); background: var(--panel); border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 500; min-height: 36px; }
+  .btn:hover:not(:disabled) { border-color: var(--accent); }
+  .btn:disabled { color: var(--muted); opacity: .6; }
+  .btn.pri { background: var(--accent); border-color: var(--accent); color: var(--panel); font-weight: 600; }
+  .menu-wrap { position: relative; }
+  .pop { position: absolute; right: 0; top: calc(100% + 6px); width: 280px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px var(--shadow); padding: 6px; z-index: 10; }
+  .menu-item { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 10px 12px; font-size: 13px; border-radius: 6px; font-weight: 500; }
+  .menu-item:hover:not(:disabled) { background: var(--hover); }
+  .pop-note { font-size: 12px; color: var(--muted); margin: 0; padding: 2px 12px 8px; line-height: 1.4; }
+  .pop-note:last-child { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; }
+
+  /* Workspace: tab rail | panel | preview */
+  .workspace { flex: 1; min-height: 0; display: grid; grid-template-columns: 76px minmax(300px, 360px) minmax(0, 1fr); }
+  .tabs { background: var(--panel); border-right: 1px solid var(--line); padding: 10px 6px; display: flex; flex-direction: column; gap: 4px; align-items: center; overflow: auto; }
+  .tabs [role=tab] { border: 0; background: none; width: 64px; padding: 10px 2px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; line-height: 1.2; color: var(--muted); }
+  .tabs [role=tab]:hover { background: var(--hover); }
+  .tabs [role=tab][aria-selected="true"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+  .panel { background: var(--panel); border-right: 1px solid var(--line); overflow: auto; padding: 16px 18px 28px; min-height: 0; }
+  h2 { font: 600 17px/1.25 var(--font-head); margin: 0; }
+  h3 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 20px 0 8px; font-weight: 600; }
+  h3 label { cursor: pointer; }
+  .hint { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; line-height: 1.45; }
+  .note { font-size: 12.5px; color: var(--muted); margin: 16px 0 0; border-top: 1px solid var(--line); padding-top: 12px; }
+  .note:empty { display: none; }
+
+  /* Controls */
+  select { width: 100%; min-width: 0; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line2); border-radius: 8px; min-height: 36px; }
+  .avrow { display: flex; gap: 6px; }
+  .avrow #sex { flex: 0 0 90px; }
+  .avrow #avatar { flex: 1; min-width: 0; }
+  .fxrow > h3:first-child { margin-top: 20px; }
+  .slider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12.5px; }
+  .slider > label { flex: 0 0 96px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .check input { width: auto; accent-color: var(--accent); }
+  .swatches { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .sw { width: 26px; height: 26px; flex: none; padding: 0; border-radius: 50%; background: var(--c); border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--line2); }
+  .sw-orig { display: grid; place-items: center; background: var(--bg); color: var(--muted); }
+  .sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { width: auto; border: 1px solid var(--line2); background: var(--panel); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; white-space: nowrap; min-height: 30px; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+  .seg, .seg3 { display: flex; gap: 6px; }
+  .seg button, .seg3 button { flex: 1; min-width: 0; border: 1px solid var(--line2); background: var(--panel); border-radius: 8px; padding: 8px 4px; font-size: 12.5px; white-space: nowrap; min-height: 36px; }
+  .seg button:hover, .seg3 button:hover { border-color: var(--accent); }
+  .seg button[aria-pressed="true"], .seg3 button[aria-pressed="true"], .tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+  /* ui.js sets an inline column count on the outfit group: the tile grid keeps its own */
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; margin-top: 14px; }
+  .tile { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 12px 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; min-height: 76px; }
+  .tile:hover { border-color: var(--accent); }
+  .tile .tn { font-size: 13.5px; font-weight: 600; }
+  .tile .ts { font-size: 11.5px; color: var(--muted); line-height: 1.3; font-weight: 400; }
+  details.sect { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 22px; }
+  details.sect > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  details.sect > summary::-webkit-details-marker { display: none; }
+  details.sect > summary::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
+  details.sect[open] > summary::before { transform: rotate(45deg); }
+  details.sect > .body { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+
+  /* Preview */
+  .preview { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .stage { position: relative; flex: 1; min-width: 0; min-height: 0; background: var(--stage); overflow: hidden; }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #info, #status { position: absolute; left: 14px; pointer-events: none; font-size: 12px; color: var(--text); font-variant-numeric: tabular-nums; z-index: 1; }
+  #info { bottom: 10px; right: 14px; color: var(--muted); font-size: 11.5px; }
+  #status { bottom: 30px; right: 14px; color: var(--warn); font-weight: 500; }
+  .camchips { position: absolute; top: 8px; right: 12px; display: flex; align-items: center; gap: 4px; z-index: 2; }
+  .camchips .chip { background: var(--panel); }
+  .cam-mode { font-size: 11.5px; color: var(--text); margin-right: 4px; }
+  .camchips .chip.on { border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+  #toast { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--panel); font-size: 13px; padding: 8px 14px; border-radius: 8px; z-index: 3; max-width: calc(100% - 28px); }
+  .animbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px max(14px, env(safe-area-inset-right, 0px)) 8px 14px; background: var(--panel); border-top: 1px solid var(--line); }
+  .icon-btn { flex: none; width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line2); background: var(--panel); border-radius: 8px; }
+  .icon-btn:hover { border-color: var(--accent); }
+  .anim-label { font-size: 12.5px; color: var(--muted); }
+  .animbar #anim { width: auto; flex: 0 1 280px; }
+  .anim-note { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .workspace { grid-template-columns: 1fr; grid-template-rows: minmax(0, 46%) auto minmax(0, 1fr); }
+    .preview { order: 1; }
+    .tabs { order: 2; flex-direction: row; justify-content: space-around; border-right: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4px; }
+    .tabs [role=tab] { padding: 6px 2px; }
+    .panel { order: 3; border-right: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    #info { display: none; }
+    .anim-note { display: none; }
+    .summary { display: none; }
+    .topbar { gap: 8px 12px; }
+    .anim-label, .cam-mode { display: none; }
+    .animbar #anim { flex: 1 1 auto; min-width: 0; }
+    .animbar { flex-wrap: nowrap; padding-block: 6px; }
+  }
+
+  /* Tile pickers (step 3, js/tiles.js): the selects stay in the page as the source of truth, hidden */
+  body.has-tiles select.as-tiles { display: none; }
+  .tile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tile-grid.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile-grid.grouped { display: block; }
+  .tile-group { font-size: 12px; font-weight: 600; color: var(--text); margin: 16px 0 8px; }
+  .tile-grid.grouped > .tile-group:first-child { margin-top: 4px; }
+  .tile.pick { padding: 4px 4px 6px; gap: 5px; align-items: stretch; min-height: 0; border-radius: 10px; }
+  .tile.pick .tc, .tile .tc { font-size: 11.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 500; padding: 0 2px; }
+  .tile[aria-pressed="true"] .tc { font-weight: 600; }
+  .portrait .tile.pick .tc, .tile-grid.grouped .tc { -webkit-line-clamp: 3; }
+  .th { display: block; width: 100%; border-radius: 7px; background-color: #e6e9ee; background-repeat: no-repeat; }
+  .square .th { aspect-ratio: 1 / 1; }
+  .wide .th { aspect-ratio: 2 / 1; }
+  .portrait .th, #row-outfit .th { aspect-ratio: 4 / 5; }
+  .th-none { background: repeating-linear-gradient(45deg, var(--bg), var(--bg) 6px, var(--line) 6px, var(--line) 7px); }
+  .badge-preset { display: inline-block; font-size: 10px; font-weight: 600; color: var(--accent-text); background: var(--accent-soft); border-radius: 4px; padding: 0 4px; margin-right: 2px; vertical-align: 1px; }
+  #row-outfit .tile { padding: 4px 4px 8px; }
+  #row-outfit .tile .tn, #row-outfit .tile .ts { padding: 0 4px; }
+  /* step 4: greyed options with their reason */
+  .why { display: block; margin: 6px 0 0; font-size: 11.5px; line-height: 1.3; color: var(--warn); font-weight: 500; }
+  .tile .why { margin: 2px 0 0; padding: 0 4px; }
+  button:disabled { cursor: not-allowed; }
+  .tile:disabled, .seg button:disabled, .seg3 button:disabled { border-color: var(--line); background: var(--bg); box-shadow: none; }
+  .tile:disabled .th, .tile:disabled .tn, .tile:disabled .ts, .tile:disabled .tc, .seg3 button:disabled { opacity: .45; }
+  .tile:disabled:hover, .seg3 button:disabled:hover { border-color: var(--line); }
+  input[type=range]:disabled { opacity: .4; cursor: not-allowed; }
+  .search { display: none; }
+  body.has-tiles .avrow .search { display: block; flex: 1; min-width: 0; margin: 0; }
+  body.has-tiles .avrow + .tile-grid { margin-top: 12px; }
+  .search { width: 100%; padding: 8px 10px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); min-height: 36px; margin-bottom: 4px; }
+</style>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><h1>Wonda Avatar Lab</h1></div>
+    <div class="summary" id="summary" role="group" aria-label="Current avatar: click a chip to edit that part"></div>
+    <div class="actions">
+      <button id="undo" class="btn" type="button" disabled aria-keyshortcuts="Control+Z Meta+Z" title="Undo (Ctrl/Cmd+Z)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Undo</button>
+      <button id="redo" class="btn" type="button" disabled aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" title="Redo (Shift+Ctrl/Cmd+Z)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5M20 9H9a5 5 0 0 0 0 10h3"/></svg>Redo</button>
+      <div class="menu-wrap">
+        <button id="export-menu" class="btn pri" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="export-pop">Export<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="pop" id="export-pop" hidden>
+          <button id="export" type="button" class="menu-item" hidden>Download GLB</button>
+          <p class="pop-note" id="export-hint" hidden>A .zip holding the .glb (name ending in _female or _male), in rest pose, with the current shape, proportions and colours baked in, and thumbnail.png (bust, transparent background).</p>
+          <button id="copy-recipe" type="button" class="menu-item">Copy recipe (JSON)</button>
+          <p class="pop-note">Animations aren't exported: they are set in the platform.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <nav class="tabs" role="tablist" aria-label="Editor sections" aria-orientation="vertical">
+      <button type="button" role="tab" id="tab-presets" data-tab="presets" aria-controls="panel-presets" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Presets</span></button>
+      <button type="button" role="tab" id="tab-person" data-tab="person" aria-controls="panel-person" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Person</span></button>
+      <button type="button" role="tab" id="tab-face" data-tab="face" aria-controls="panel-face" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9 11h.01M15 11h.01M9.5 15.5c1.5 1 3.5 1 5 0"/></svg><span>Face</span></button>
+      <button type="button" role="tab" id="tab-hair" data-tab="hair" aria-controls="panel-hair" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a7 7 0 0 1-7-7V9a7 7 0 0 1 14 0v5a7 7 0 0 1-7 7zM5 10c3 0 6-2 7-5 1 3 4 5 7 5"/></svg><span>Hair</span></button>
+      <button type="button" role="tab" id="tab-outfit" data-tab="outfit" aria-controls="panel-outfit" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg><span>Outfit</span></button>
+    </nav>
+
+    <aside class="panel">
+      <section role="tabpanel" id="panel-presets" aria-labelledby="tab-presets" hidden>
+        <h2>Presets</h2>
+        <p class="hint">Start from a preset, then change anything in the other tabs.</p>
+        <h3><label for="avatar">Preset</label></h3>
+        <div class="avrow"><input id="preset-search" class="search" type="search" placeholder="Search: hair, outfit, number…" aria-label="Search presets"><select id="sex" aria-label="Filter avatars by sex"><option value="">All</option><option value="f">Female</option><option value="m">Male</option></select><select id="avatar"></select></div>
+        <p class="hint" id="preset-id"></p>
+        <p class="hint">Picking another preset resets the other tabs, except age and outfit.</p>
+        <p class="note" id="note"></p>
+      </section>
+
+      <section role="tabpanel" id="panel-person" aria-labelledby="tab-person" hidden>
+        <h2>Person</h2>
+        <p class="hint">Who they are and their body. These choices constrain the rest.</p>
+        <h3 id="age-label">Age stage</h3>
+        <div class="ages" id="row-age"><div class="seg" role="group" aria-labelledby="age-label"><button type="button" data-stage="child" aria-pressed="false">Child</button><button type="button" data-stage="teen" aria-pressed="false">Teen</button><button type="button" data-stage="adult" aria-pressed="true">Adult</button><button type="button" data-stage="middle" aria-pressed="false">Mid-life</button><button type="button" data-stage="elderly" aria-pressed="false">Elderly</button></div></div>
+        <h3>Skin</h3>
+        <div class="swatches" role="group" aria-label="Skin colour">
+        <button type="button" class="sw sw-orig" data-skin="" aria-pressed="true" aria-label="The preset's skin colour" title="Preset skin colour"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M13 8a5 5 0 1 1-1.5-3.6"/><path fill="currentColor" d="M13.6 1.8v4.2H9.4z"/></svg></button>
+        <button type="button" class="sw" data-skin="#f9ccb8" style="--c:#f9ccb8" aria-label="Skin of Female015, Male017" title="Female015, Male017" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#ecb89d" style="--c:#ecb89d" aria-label="Skin of Female005, Female009, Male001, Male015" title="Female005, Female009, Male001, Male015" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#e5b9ab" style="--c:#e5b9ab" aria-label="Skin of Male004, Male011" title="Male004, Male011" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#e69e7a" style="--c:#e69e7a" aria-label="Skin of Female019, Female026" title="Female019, Female026" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#d0a294" style="--c:#d0a294" aria-label="Skin of Female001, Female013, Female017, Female024, Female027, Male005, Male007, Male022" title="Female001, Female013, Female017, Female024, Female027, Male005, Male007, Male022" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#d59a7d" style="--c:#d59a7d" aria-label="Skin of Female008, Female028, Male003, Male019" title="Female008, Female028, Male003, Male019" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#c49b9c" style="--c:#c49b9c" aria-label="Skin of Male009" title="Male009" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#c38e78" style="--c:#c38e78" aria-label="Skin of Female011, Male006, Male021, Male024" title="Female011, Male006, Male021, Male024" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#c07f5f" style="--c:#c07f5f" aria-label="Skin of Female010, Female021, Male013, Male018" title="Female010, Female021, Male013, Male018" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#c07951" style="--c:#c07951" aria-label="Skin of Female003, Female014" title="Female003, Female014" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#b06e4d" style="--c:#b06e4d" aria-label="Skin of Female004, Female007, Female018, Female023" title="Female004, Female007, Female018, Female023" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#92756b" style="--c:#92756b" aria-label="Skin of Male010" title="Male010" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#a55d36" style="--c:#a55d36" aria-label="Skin of Female025, Male012" title="Female025, Male012" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#976250" style="--c:#976250" aria-label="Skin of Female022, Male002, Male023" title="Female022, Male002, Male023" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#9a5b40" style="--c:#9a5b40" aria-label="Skin of Female029, Male020" title="Female029, Male020" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#835138" style="--c:#835138" aria-label="Skin of Female002, Female012, Female016, Female020" title="Female002, Female012, Female016, Female020" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#6e544b" style="--c:#6e544b" aria-label="Skin of Female006" title="Female006" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#724232" style="--c:#724232" aria-label="Skin of Male016" title="Male016" aria-pressed="false"></button>
+        <button type="button" class="sw" data-skin="#543021" style="--c:#543021" aria-label="Skin of Male008, Male014" title="Male008, Male014" aria-pressed="false"></button>
+        </div>
+        <h3>Body size</h3>
+        <div class="fxrow" id="row-body" hidden><div class="seg3" role="group" aria-label="Body size"><button type="button" data-body="-1" aria-pressed="false">Thin</button><button type="button" data-body="0" aria-pressed="true">Medium</button><button type="button" data-body="1" aria-pressed="false">Large</button></div></div>
+        <div id="row-preg">
+          <h3><label for="p-preg">Pregnancy</label></h3>
+          <div class="slider"><input id="p-preg" type="range" min="0" max="1" step="0.01" value="0"></div>
+        </div>
+            <details class="sect"><summary>Advanced</summary><div class="body">
+      <div class="slider"><label for="p-arm" title="Large adds 6 degrees, Thin removes 3">Arm clearance</label><input id="p-arm" type="range" min="0" max="20" step="0.5" value="9"></div>
+      <label class="check" for="skel"><input id="skel" type="checkbox"> Show skeleton</label>
+    </div></details>
+      </section>
+
+      <section role="tabpanel" id="panel-face" aria-labelledby="tab-face" hidden>
+        <h2>Face</h2>
+        <p class="hint">Face shape, brows, lips, eyes, health signs and glasses.</p>
+        <h3><label for="faceshape">Face shape</label></h3>
+        <div class="fxrow" id="row-faceshape"><select id="faceshape" aria-label="Face"><option value="">Preset face</option></select></div>
+        <h3>Fullness</h3>
+        <div class="fxrow" id="row-face"><div class="seg3" role="group" aria-label="Face fullness"><button type="button" data-face="-1" aria-pressed="false">Thin</button><button type="button" data-face="0" aria-pressed="true">Medium</button><button type="button" data-face="1" aria-pressed="false">Large</button></div></div>
+        <h3><label for="brows">Brows</label></h3>
+        <div class="fxrow" id="row-brows"><select id="brows" aria-label="Brows"><option value="">Preset brows</option></select></div>
+        <h3>Lips</h3>
+        <div class="swatches" id="row-lips" role="group" aria-label="Lip colour">
+        <button type="button" class="sw sw-orig" data-lips="" aria-pressed="true" aria-label="The preset's lips" title="Preset lips"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M13 8a5 5 0 1 1-1.5-3.6"/><path fill="currentColor" d="M13.6 1.8v4.2H9.4z"/></svg></button>
+        <button type="button" class="sw sw-orig" data-lips="natural" aria-pressed="false" aria-label="No lipstick" title="No lipstick"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path stroke="currentColor" stroke-width="1.5" d="M4 12 12 4"/></svg></button>
+        <button type="button" class="sw" data-lips="nude" style="--c:#b8766a" aria-label="Nude lipstick" title="Nude" aria-pressed="false"></button>
+        <button type="button" class="sw" data-lips="rose" style="--c:#c05a68" aria-label="Rose lipstick" title="Rose" aria-pressed="false"></button>
+        <button type="button" class="sw" data-lips="coral" style="--c:#de6656" aria-label="Coral lipstick" title="Coral" aria-pressed="false"></button>
+        <button type="button" class="sw" data-lips="mauve" style="--c:#925260" aria-label="Mauve lipstick" title="Mauve" aria-pressed="false"></button>
+        <button type="button" class="sw" data-lips="brick" style="--c:#963a30" aria-label="Brick lipstick" title="Brick" aria-pressed="false"></button>
+        <button type="button" class="sw" data-lips="berry" style="--c:#7a243e" aria-label="Berry lipstick" title="Berry" aria-pressed="false"></button>
+        <button type="button" class="sw" data-lips="plum" style="--c:#4b1d30" aria-label="Plum lipstick" title="Plum" aria-pressed="false"></button>
+        <button type="button" class="sw" data-lips="red" style="--c:#ef303e" aria-label="Red lipstick" title="Red" aria-pressed="false"></button>
+        </div>
+        <h3>Eyes</h3>
+        <div class="swatches" role="group" aria-label="Eye colour">
+        <button type="button" class="sw sw-orig" data-eye="" aria-pressed="true" aria-label="The preset's eye colour" title="Preset eye colour"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M13 8a5 5 0 1 1-1.5-3.6"/><path fill="currentColor" d="M13.6 1.8v4.2H9.4z"/></svg></button>
+        <button type="button" class="sw" data-eye="#544945" style="--c:#544945" aria-label="Dark brown eyes" title="Dark brown" aria-pressed="false"></button>
+        <button type="button" class="sw" data-eye="#5a473e" style="--c:#5a473e" aria-label="Brown eyes" title="Brown" aria-pressed="false"></button>
+        <button type="button" class="sw" data-eye="#7f6140" style="--c:#7f6140" aria-label="Amber eyes" title="Amber" aria-pressed="false"></button>
+        <button type="button" class="sw" data-eye="#565d45" style="--c:#565d45" aria-label="Green eyes" title="Green" aria-pressed="false"></button>
+        <button type="button" class="sw" data-eye="#4c5657" style="--c:#4c5657" aria-label="Blue eyes" title="Blue" aria-pressed="false"></button>
+        <button type="button" class="sw" data-eye="#606063" style="--c:#606063" aria-label="Grey eyes" title="Grey" aria-pressed="false"></button>
+        </div>
+        <h3>Condition</h3>
+        <div class="chips" role="group" aria-label="Condition (combine freely)"><button type="button" class="chip" data-fx="tired" aria-pressed="false">Tired eyes</button><button type="button" class="chip" data-fx="red" aria-pressed="false">Red eyes</button><button type="button" class="chip" data-fx="black" aria-pressed="false">Black eye</button><button type="button" class="chip" data-fx="acne" aria-pressed="false">Acne</button><button type="button" class="chip" data-pup="dil" aria-pressed="false">Dilated pupils</button></div>
+        <h3>Details</h3>
+        <div class="chips" role="group" aria-label="Face details"><button type="button" class="chip" data-fx="freckles" aria-pressed="false">Freckles</button></div>
+        <h3><label for="glasses">Glasses</label></h3>
+        <div class="fxrow" id="row-glasses"><select id="glasses" aria-label="Glasses"><option value="">Preset glasses</option></select></div>
+            <details class="sect"><summary>Expressions</summary><div class="body">
+      <label class="check" for="faceidle"><input id="faceidle" type="checkbox" checked> Idle: blinking and eye movement</label>
+      <div class="slider"><label for="smile">Smile</label><input id="smile" type="range" min="0" max="1" step="0.01" value="0"></div>
+      <div class="slider"><label for="jaw">Jaw open</label><input id="jaw" type="range" min="0" max="1" step="0.01" value="0"></div>
+      <div class="slider"><label for="blink">Eyes closed</label><input id="blink" type="range" min="0" max="1" step="0.01" value="0"></div>
+      <div class="slider"><label for="viseme">Viseme O</label><input id="viseme" type="range" min="0" max="1" step="0.01" value="0"></div>
+    </div></details>
+      </section>
+
+      <section role="tabpanel" id="panel-hair" aria-labelledby="tab-hair" hidden>
+        <h2>Hair</h2>
+        <p class="hint">Hairstyle, colour and facial hair.</p>
+        <h3><label for="hairstyle">Hairstyle</label></h3>
+        <div class="fxrow" id="row-hairstyle"><select id="hairstyle" aria-label="Hairstyle"><option value="">Preset hairstyle</option></select></div>
+        <h3>Hair colour</h3>
+        <div class="swatches" role="group" aria-label="Hair colour">
+        <button type="button" class="sw sw-orig" data-hair="" aria-pressed="true" aria-label="The preset's hair colour" title="Preset hair colour"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M13 8a5 5 0 1 1-1.5-3.6"/><path fill="currentColor" d="M13.6 1.8v4.2H9.4z"/></svg></button>
+        <button type="button" class="sw" data-hair="#0b0704" style="--c:#0b0704" aria-label="Jet black hair" title="Jet black" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#181818" style="--c:#181818" aria-label="Black hair" title="Black" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#2b1a0f" style="--c:#2b1a0f" aria-label="Darkest brown hair" title="Darkest brown" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#47362c" style="--c:#47362c" aria-label="Dark ash brown hair" title="Dark ash brown" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#523427" style="--c:#523427" aria-label="Dark brown hair" title="Dark brown" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#764537" style="--c:#764537" aria-label="Chestnut hair" title="Chestnut" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#91785a" style="--c:#91785a" aria-label="Ash brown hair" title="Ash brown" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#ae8158" style="--c:#ae8158" aria-label="Light brown hair" title="Light brown" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#c79860" style="--c:#c79860" aria-label="Dark blonde hair" title="Dark blonde" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#d89b6f" style="--c:#d89b6f" aria-label="Strawberry blonde hair" title="Strawberry blonde" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#e8bb92" style="--c:#e8bb92" aria-label="Light blonde hair" title="Light blonde" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#75343a" style="--c:#75343a" aria-label="Auburn hair" title="Auburn" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#97441c" style="--c:#97441c" aria-label="Copper hair" title="Copper" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#ab5929" style="--c:#ab5929" aria-label="Ginger hair" title="Ginger" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#464646" style="--c:#464646" aria-label="Charcoal grey hair" title="Charcoal grey" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#7c7070" style="--c:#7c7070" aria-label="Grey hair" title="Grey" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#9a9084" style="--c:#9a9084" aria-label="Light grey hair" title="Light grey" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#b5a198" style="--c:#b5a198" aria-label="Silver hair" title="Silver" aria-pressed="false"></button>
+        <button type="button" class="sw" data-hair="#cac8d5" style="--c:#cac8d5" aria-label="White hair" title="White" aria-pressed="false"></button>
+        </div>
+        <div class="fxrow" id="row-beardstyle" hidden><h3><label for="beardstyle">Beard</label></h3><select id="beardstyle" aria-label="Beard style"><option value="">Preset beard</option></select></div>
+      </section>
+
+      <section role="tabpanel" id="panel-outfit" aria-labelledby="tab-outfit" hidden>
+        <h2>Outfit</h2>
+        <p class="hint">The clinical outfits fit every avatar, in three body sizes (Person tab). More outfits will be added here.</p>
+        <div class="fxrow" id="row-outfit"><div class="tiles" role="group" aria-label="Outfit"><button type="button" class="tile" data-outfit="" aria-pressed="true"><span class="tn" id="preset-outfit">Preset outfit</span><span class="ts">From the preset</span></button><button type="button" class="tile" data-outfit="gown" aria-pressed="false"><span class="tn">Patient</span><span class="ts">Hospital gown</span></button><button type="button" class="tile" data-outfit="scrubs" aria-pressed="false"><span class="tn">Doctor</span><span class="ts">White coat, top, trousers, gloves</span></button><button type="button" class="tile" data-outfit="nurse" aria-pressed="false"><span class="tn">Nurse</span><span class="ts">Navy scrubs</span></button></div></div>
+        <p class="hint">Greyed options say why. Choosing Child or Teen puts the preset's outfit back.</p>
+      </section>
+    </aside>
+
+    <main class="preview">
+      <div class="stage" id="stage">
+        <div id="info"></div>
+        <div class="camchips" role="group" aria-label="Camera">
+          <span class="cam-mode" id="cam-mode">Camera follows tab</span>
+          <button id="view-body" type="button" class="chip">Full body</button><button id="view-side" type="button" class="chip">Side</button><button id="view-face" type="button" class="chip">Face</button>
+        </div>
+        <div id="status"></div>
+        <div id="toast" role="status" aria-live="polite" hidden></div>
+      </div>
+      <div class="animbar">
+        <button id="play" class="icon-btn" type="button" aria-label="Pause animation" title="Pause"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+        <label for="anim" class="anim-label">Preview animation</label>
+        <select id="anim"></select>
+        <span class="anim-note">Display only, not saved</span>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="data/manifest.js"></script>
+<script src="data/reference-images.js"></script>
+<script src="data/labels.js"></script>
+<script src="data/thumbs.js"></script>
+<script src="data/animations.js"></script>
+<script type="module" src="js/main.js"></script>
+
+
+</body></html>

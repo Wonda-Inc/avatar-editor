@@ -1,0 +1,117 @@
+{
+ "note": "Beards for the Avatar Lab: mesh in kits/beard_male.glb (bind pose, Head bone, with the avatar mouth shapes), painted beard in beards/layers/<id>.png, its map in beards/<avatar>.png. Built by hairswap/tools/build_beardkit.py.",
+ "styles": [
+  {
+   "id": "Male002",
+   "mesh": null,
+   "paint": true,
+   "label": "Beard (painted) \u00b7 Male002",
+   "map": "beards/Male002_Hoodie.png"
+  },
+  {
+   "id": "Male005",
+   "mesh": null,
+   "paint": true,
+   "label": "Beard (painted) \u00b7 Male005",
+   "map": "beards/Male005_Sweatshirt.png"
+  },
+  {
+   "id": "Male006",
+   "mesh": "beard_Male006",
+   "paint": false,
+   "label": "Beard (mesh) \u00b7 Male006",
+   "map": null
+  },
+  {
+   "id": "Male007",
+   "mesh": null,
+   "paint": true,
+   "label": "Beard (painted) \u00b7 Male007",
+   "map": "beards/Male007_Pullover-large.png"
+  },
+  {
+   "id": "Male008",
+   "mesh": "beard_Male008",
+   "paint": false,
+   "label": "Beard (mesh) \u00b7 Male008",
+   "map": null
+  },
+  {
+   "id": "Male009",
+   "mesh": null,
+   "paint": true,
+   "label": "Beard (painted) \u00b7 Male009",
+   "map": "beards/Male009_Tee-shirt.png"
+  },
+  {
+   "id": "Male010",
+   "mesh": null,
+   "paint": true,
+   "label": "Beard (painted) \u00b7 Male010",
+   "map": "beards/Male010_Sweatshirt.png"
+  },
+  {
+   "id": "Male011",
+   "mesh": null,
+   "paint": true,
+   "label": "Beard (painted) \u00b7 Male011",
+   "map": "beards/Male011_Tee-shirt.png"
+  },
+  {
+   "id": "Male012",
+   "mesh": "beard_Male012",
+   "paint": false,
+   "label": "Beard (mesh) \u00b7 Male012",
+   "map": null
+  },
+  {
+   "id": "Male015",
+   "mesh": null,
+   "paint": true,
+   "label": "Beard (painted) \u00b7 Male015",
+   "map": "beards/Male015_Scrub.png"
+  },
+  {
+   "id": "Male016",
+   "mesh": null,
+   "paint": true,
+   "label": "Beard (painted) \u00b7 Male016",
+   "map": "beards/Male016_Scrub.png"
+  },
+  {
+   "id": "Male019",
+   "mesh": null,
+   "paint": true,
+   "label": "Beard (painted) \u00b7 Male019",
+   "map": "beards/Male019_Shirt.png"
+  },
+  {
+   "id": "Male020",
+   "mesh": null,
+   "paint": true,
+   "label": "Beard (painted) \u00b7 Male020",
+   "map": "beards/Male020_Suit.png"
+  },
+  {
+   "id": "Male022",
+   "mesh": null,
+   "paint": true,
+   "label": "Beard (painted) \u00b7 Male022",
+   "map": "beards/Male022_Tee-shirt.png"
+  },
+  {
+   "id": "Male023",
+   "mesh": null,
+   "paint": true,
+   "label": "Beard (painted) \u00b7 Male023",
+   "map": "beards/Male023_Shirt.png"
+  },
+  {
+   "id": "Male024",
+   "mesh": "beard_Male024",
+   "paint": true,
+   "label": "Beard (mesh and painted) \u00b7 Male024",
+   "map": "beards/Male024_Shirt.png"
+  }
+ ]
+}

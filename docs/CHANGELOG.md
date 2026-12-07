@@ -1,0 +1,128 @@
+# Avatar Lab staging (4 Dec 2026, layout shell)
+
+Complete source of the **staging Lab**: the claude.ai artifact "Wonda Avatar Lab — faces test".
+Start any work on the new editor layout from here, not from `lab-src/` (see "Differences from lab-src").
+
+- Staging artifact: https://claude.ai/artifact/GAgeTfSEjkRmbYHpg8WQXN
+  slug `7ad334da-6237-49c1-9b93-c65007ac7335`, version **1796384041-a02a** (layout shell, names, 4 Dec fixes, step 2: presets show their parts, step 3: tile pickers, step 4: greyed options), private to Elie (read "owner").
+- Live Lab: https://claude.ai/artifact/276g59LfHVm9MHPZWPxznu
+  slug `08f31908-a7bc-458e-bb0a-d64eeb266f82`, version 1796306127-a34b, **public** (anyone with the link).
+  Do not publish to it without Elie's go; when you do, every call needs `shared_live: "public"` and `artifact_title: "Wonda Avatar Lab"`.
+- Plan: project doc `claude/avatar-lab-editor-build-plan.md`. Layout decisions: `claude/avatar-lab-editor-ui-decisions.md`. Faces: `claude/face-split-study.md`.
+
+## Contents
+- `site/`: every file of the staging artifact, 231 files, byte-identical to version 1796384041-a02a (`FILES.sha256`; check with `cd site && shasum -a 256 -c ../FILES.sha256`).
+  - `index.html` (layout v2: top bar, 5 tabs, preview + animation bar), `js/` (ES modules, no build step; `js/editor.js` = tabs, camera follow, summary chips, Undo/Redo, Export menu), `data/manifest.js` (avatar list; blob URLs point to the staging artifact's own assets), `vendor/three-r187.js` (three.js r187 bundle).
+  - `kits/`: outfit kits (gown, scrubs, nurse), hair, beard and glasses kits, `kits/faces/` (faces, brows, lipsticks: built by `customAvatars/faces/lab_kit.py`).
+  - `avatars/` (local test avatars used by the harness), `clips/` (animations), `beards/`, `hair/` (bald textures, hair maps and layers).
+- `test/harness.py`: headless test harness (Playwright + swiftshader). Serves `site/` on localhost and answers every `/_blob/` avatar request with a local file (women → `avatars/Female010_Tee-shirt.json`, men → `avatars/Male009_Tee-shirt.json`), so the *face, brows, lips, hair* logic of the picked avatar runs but its body is always one of those two. Logs console errors, page errors and HTTP ≥ 400.
+  - `run(steps, outdir)`: steps are `(name, js_to_run, wait_ms, probe_js)`; a screenshot per step. `pick('Female016')` selects an avatar.
+  - `test/t_full.py`: smoke test (cycles every hairstyle, glasses and beard style). Expected 404s: `hair/layers/Female001.png`, `Female010.png`, `beards/layers/Male012.png` (missing layers are probed, then the Lab falls back to the mask).
+  - `test/t_shell.py`: layout-shell sweep (every tab, camera follow and manual override, controls inside tabs, Undo/Redo incl. an outfit rebuild, Export menu, Copy recipe, men/children rules). Prints one JSON probe per step.
+  - `OUT=/path` sets the screenshot folder of `t_full.py` and `t_shell.py`.
+  - `test/t_step4.py` (greyed options and reasons, Person-wins fallback, Undo), `test/t_toast.py` (fallback notice, pregnancy greys Doctor/Nurse), `test/t_haircol.py` (hair colour kept on swaps; real avatar files via `MDIR`).
+  - `test/t_tiles.py`: tile pickers (tiles per picker, preset search, tile clicks, pressed state after Undo, preset tile).
+  - `test/t_step2.py`: presets name their parts (first entry of each picker, outfit tile, chips) on **real avatar files**: set `MDIR` to a folder of `<Avatar_Label>.json` files ({"gz": base64 gzipped GLB}) made from the separate-mesh masters (`master` URLs in `scripts/rpm_library.json`; the single-mesh `glb` files have no glasses/hair meshes). Uses `test/blobmap.json` (avatar label -> staging blob id).
+  - `test/t_fixes.py`: 4 Dec fixes (preset groups, Auburn/Copper swatches, Dilated pupils chip, pregnancy by age stage incl. teen side view).
+  - `test/t_labels.py`: names check (preset groups and names, every picker's names, export keeps internal ids).
+  - `test/example_lipsticks_test.py`: example with face view, lip swatches and skin swatches.
+  - Set `LABROOT=/path/to/site` (default `/home/claude/lab`). Keep each run under ~3 min (tool timeout).
+
+## Working from a cloud session
+1. Stage the folder into the container: tar it on the device (`device_bash`: `cd ~/mnt/customAvatars && tar czf lab-staging.tgz lab-staging`), `device_stage_files`, untar.
+2. Playwright and Chromium are preinstalled in the cloud container (`/opt/pw-browsers`); otherwise `pip install playwright && playwright install chromium`.
+3. Run `LABROOT=$PWD/site python3 test/t_full.py`.
+4. Publish changed files only: `publish_files` on the staging slug, `mode: "patch"`, `base_version` = current version (check with `get_artifact` first), paths relative to `site/` as `as`.
+5. Bring the changed files back to `customAvatars/lab-staging/site/` (`device_commit_files`) so this folder stays the source of truth.
+
+## Differences from lab-src (do not mix)
+- `js/body.js` here (sha 4ec1fe60…) is the live Lab's; `lab-src/src/js/body.js` (a52cb312…) is older.
+- `vendor/three-r187.js` here (ee6dfca4…) is the live bundle; a local esbuild rebuild gives a different hash.
+- `js/faces.js` (new) and the faces changes in `avatar.js`, `personaliser.js`, `hair.js`, `textures.js`, `state.js`, `ui.js`, `index.html` exist only here (also mirrored in `customAvatars/faces/lab-copy/`).
+- `data/manifest.js` points to the staging artifact's assets, not the live Lab's.
+
+## Layout shell (step 1 of `claude/avatar-lab-editor-build-plan.md`)
+- Controls were moved, not rewritten: every id and data-* attribute of the faces-test index.html is still there, so `ui.js` handlers are unchanged. Tabs: Presets (source avatar + sex filter) · Person (age, skin, size, pregnancy, Advanced) · Face (shape, fullness, brows, lips, eyes, pupils, condition, freckles, glasses, Expressions) · Hair (style, colour, beard) · Outfit (text tiles).
+- `editor.js` only drives existing controls/functions. Undo/Redo snapshots `{sex filter, avatar, state.settings}` after each user change in the panel; restoring rebuilds the avatar when the avatar or outfit / hairstyle / beard style / glasses / face shape differ, otherwise redraws in place (age, colours, size, details, brows, lips, eyes).
+- `export.js`: the recipe object moved into `recipeObject()` (same keys, same order); Copy recipe copies `{wonda_avatar: recipeObject()}`.
+- Summary chips: small and muted on desktop, hidden under 860 px. Last tab remembered in localStorage.
+- Not in step 1: Randomise, tile thumbnails, greyed options with reasons (children still hide Doctor/Nurse).
+
+## Client-facing names (4 Dec 2026)
+- `site/data/labels.js` holds every display name, keyed by internal id (presets, faces, brows, hairstyles, beards, glasses), plus hairstyles hidden as same-mesh copies. Ids, recipes and export are unchanged; only the pickers show names. Presets: the option's `label` shows the name, its text stays the internal avatar name (all code keeps using it).
+- Rebuild it with `names-review/make_labels.py` (edit the name tables there, run it, it writes `site/data/labels.js`). `names-review/NAMES.md` lists every name with its id; the `.jpg` contact sheets are the renders the names were chosen from.
+- Code: `util.js` `displayName()` / `hiddenOption()` / `sameShape()`, used by the pickers in `hair.js` and `faces.js`; `ui.js` `fillSelect` sets `option.label`; `editor.js` shows the library id in the Presets tab.
+- Preset groups (Elie, 4 Dec): Healthcare (scrubs), Business (shirt, suit), Everyday clothes (the rest); names keep the library number ("Man 024 · …"). The list is sorted by group then number, so the Lab opens on Female013_Scrub.
+
+## 4 Dec fixes
+- Hair colours: new **Auburn** #75343a (Female015's hair); the former "Auburn" #97441c (Female017/027's hair) is now **Copper**.
+- Pupils row removed (Pinpoint dropped); **Dilated pupils** is a Condition chip (toggles settings.pup between "dil" and ""; old recipes with "pin" still render).
+- Pregnancy for women at **Teen, Adult, Mid-life** (`PREGNANCY_STAGES` in state.js); none for Child and Elderly, nor with Doctor/Nurse. Switching to a stage without it resets pregnancy to 0.
+
+## Step 2: presets show their parts (4 Dec 2026)
+- No more "Own …": each picker's first entry names what the preset has, with " (preset)": face ("Face B · strong jaw (preset)", or "Face 013 (preset)" for the 40 faces not in the faces kit), brows (its shape group's name), hairstyle, beard, glasses ("No glasses (preset)" when none). Colour swatches: "Preset skin/hair/eye colour", "Preset lips". Beard row: Preset / None. Outfit tab: the first tile names the preset's clothes ("Teddy jacket · From the preset", from `presets[...].outfit` in labels.js).
+- Values unchanged: the first entry is still "" (= the preset's own), so recipes and export are as before.
+- Summary chips follow the pickers (refreshed when a picker refills after a load) and include the preset's own glasses and beard; "(preset)" is dropped in the chips.
+- `util.js` `fromPreset()`; `hair.js` / `faces.js` first entries; `editor.js` outfit tile + chips. Not done (by design, see the build plan): presets as explicit recipes (outfits still come with the preset's body until the outfit split; 40 faces not in the kit), curated Wonda presets (parked by Elie).
+
+## Step 3: tile pickers with thumbnails (4 Dec 2026)
+- `js/tiles.js` draws presets, faces, brows, glasses, hairstyles and beards as thumbnail grids, plus pictures on the four outfit tiles. The `<select>`s stay in the page (hidden) as the source of truth: a tile sets the select's value and fires `change`, so ui.js handlers, Undo/Redo, the "(preset)" entries and the hidden duplicates all work as before. Grids rebuild when a select's options change; pressed state follows the select (`sync()`, also called from the summary refresh).
+- Presets: grouped tiles (Healthcare / Business / Everyday clothes) + a search box (name, hair, outfit, number) next to the sex filter.
+- The "(preset)" entry shows the catalogue item the preset's own one is (`data-thumb` set in hair.js / faces.js); without one (40 faces not in the kit, Male023's shaved head) the preset's head shot.
+- A preset whose own face or brows are in the kit no longer lists them a second time.
+- Thumbnails: `thumbs/` (tools, raw renders, README). 12 WebP sheets, 776 KB. No thumbnails file = the plain pickers come back.
+
+## 4 Dec afternoon: hair colour on swaps, stubbles, step 4
+- **Hair colour kept on swaps** (editor.js "hair colour kept across swaps"): with hair colour on "Preset", picking a hairstyle, beard or brows first pins the preset's own hair colour (`state.perso.hairMean`, captured when the preset's own hair is on) into settings.hair, so the borrowed item takes it. "Preset hair colour" after a swap = that colour. One Undo step restores both. Brows then follow that colour exactly (as with any swatch).
+- **Stubbles hidden**: Stubble (Male002) and Light stubble (Male005) in `labels.js` hidden.beards (still load in old recipes, still shown as a preset's own beard).
+- **Step 4, greyed options with reasons** (state.js `outfitReason()` / `pregnancyReason()`, ui.js `syncControls`, util.js `setWhy()`): Doctor/Nurse "Adults only" (Child, Teen) or "Not during pregnancy"; pregnancy "Not for children" / "Not at the Elderly stage" / "Not with the Doctor or Nurse outfit" (hidden for men); body size "Comes with the Patient, Doctor and Nurse outfits…"; beard tiles "Adults only" for boys (hidden for women). **Person wins**: choosing Child/Teen in Doctor/Nurse puts the preset's outfit back with a notice ("The nurse outfit is for adults: back to the preset's outfit. Undo to go back."); Undo restores both. Pregnancy vs Doctor/Nurse is greyed both ways (no automatic change).
+- Male child in the gown: not reproduced headless (14 male presets, both orders, all sizes, animated, loaded straight as child + gown). Waiting for Elie's screenshot and steps.
+
+## 4 Dec, 15:00: male gown "corset" on children (staging 1796392538-d704)
+- Elie: the male child in the gown looked like he wore a corset (pinched waist, chest bulge); not on teens, girls or regular outfits.
+- Cause: `kits/gown_male.json` carried a `wondaChild` morph on Wolf3D_Outfit_Top that widened the chest by up to 5 cm (14% wider, 23% deeper at chest height) and left the waist alone. `deformKid` applies it at full strength for Child (k = 1) and 0.4 for Teen, so the gown bulged at the chest and looked pinched below. The female kit's `wondaChild` is close to zero, hence girls were fine. Missed earlier because the first check looked at "does it load", not at the silhouette.
+- Fix (data, not code): that morph's values zeroed in `kits/gown_male.json` (the target is kept, so code and export structure are unchanged). Male child and teen gowns now hang straight like the girls'. Checked on Male009, Male001, Male012, Male022 at Thin/Medium/Large, front, side and walking: no body poking through. Female kit untouched.
+- Test: `test/t_gownkid.py` (real avatar files via MDIR).
+
+## 4 Dec, 15:30: gown fix live + narrower noses for children (staging 1796393457-82a3)
+- The male gown fix (`kits/gown_male.json`) is also on the live Lab (Elie's go, live version 1796392846-f228; only that file changed, live hash was identical to staging's old file).
+- Elie: children's noses (boys most) look too wide from the front; the side was already reduced. `kidOffset` in `js/body.js` now pulls the nose wings and lower nose towards the midline (x only, so the side view is unchanged): weight = Gaussian around the nose tip height (P.ny − 6 mm, σ 2 cm) × |x| < 1.6–3.4 cm × front of the face (z > tip − 4.5/2.5 cm). Strength `NW` × stage k: boys 0.32, girls 0.18, so Child (k = 1) up to −32% / −18% width at the wings, Teen (k = 0.4) about −13% / −7%; adults, mid-life and elderly unchanged (k = 0). `P.male` added to the landmarks. Tuning hook: `window.__noseW` overrides NW (for tests).
+- Test: `test/t_nose.py` (real avatar files).
+- 15:20 (staging 1796394034-97f8), Elie: "Too strong for boys, teens and females seem ok". Boys' Child now 20% (was 32%); boys' Teen (13%) and girls (18% / 7%) unchanged, checked pixel-identical. `window.__noseW` now overrides the amount per unit of stage k.
+
+## 4 Dec, 16:00: one beard picker + the platform's animations (staging 1796395875-6862)
+- **Beard (Elie):** the Preset/None buttons are gone; "No beard" is a tile in the Beard picker (offered when the preset has a beard). `""` = preset's beard, `"none"` = no beard (no rebuild unless another beard was on), an id = that beard (rebuild). Recipe unchanged (`beard: "none"` / `beardStyle`). Undo keeps the picker in sync (editor.js restore). Code: hair.js `fillBeardSelect`, ui.js `#beardstyle` handler, index.html row `row-beard` removed. Test: `test/t_beard.py`; `t_shell.py` updated.
+- **Animations (Elie):** the preview menu now plays the Wonda platform's own clips, extracted from `customAvatars/reference/glb_{feminine,masculine}_atlas_textured.glb` by `anims/extract_wonda_clips.py` into `site/clips/wonda/{F,M}/<Name>.json` (three.js clip JSON, 5.5 MB for 22 clips). Menu = `data/animations.js` (kept out of `data/manifest.js`, whose avatar URLs differ between live and staging): Neutral, Neutral talking (Neutral body + Mouth_talking_loop together), Default movements, Happy, Angry, Fear, Thinking (loop and one-shot). `{sex}` picks F or M for the current avatar.
+  - Playback (animation.js): same RPM skeleton, so rotations play as they are, fingers included; hip height rescaled per avatar (children, elderly); face blendshape tracks bound to every mesh with that blendshape. While a clip drives a blendshape (or the eyes), the idle face leaves it alone (face-idle.js `skip` / `skipEyes`); stopping a clip zeroes its blendshapes and re-applies the face sliders.
+  - Old Mixamo clips (`clips/*.json`) removed from the artifact; on Elie's machine they sit in `_to_delete/old_clips/`.
+  - Known (Elie): arms cross through the body in Thinking; a platform issue, left as is.
+  - Test: `test/t_anims.py` (every menu entry, woman + man, real files). Checked child in the Large gown, elderly, gown Large: feet on the floor, no errors.
+
+## 4 Dec, 16:05: live
+- Elie's go: staging published onto the live Lab, version 1796396698-8a1e (246 files, old Mixamo clips removed). Live differs from `site/` only by `data/manifest.js` and the title/badge in `index.html`: see `live/README.md`.
+- Incident: the first live publish (1796396631-32c5) had unescaped quotes in the manifest note, so the page did not load; fixed 20 s later (1796396698-8a1e). Always parse `live/manifest.js` before publishing.
+- Checked on the live file set (live manifest, real avatar files): `t_full` (no errors), `t_anims`, `t_beard`, `t_shell`; served `index.html`, `data/manifest.js`, `data/animations.js` hashes match the local copies.
+
+## 4 Dec, 17:45: export for Wonda import (staging 1796402694-0bc8)
+- Elie: the .glb in the export zip is now named `<avatar>_female.glb` / `<avatar>_male.glb` (sex of the current avatar); the zip also holds `thumbnail.png`.
+- `thumbnail.png` (js/thumbnail.js): 512×512, transparent background, bust (top of the head + room for hair, down to the chest), looking straight ahead. Rendered in a separate offscreen renderer from the exported .glb itself, so it matches the file (rest pose, neutral face, eyes forward, child/teen/elderly proportions, outfit). Framing scales with the avatar's head (HeadTop_End, Neck, Spine2 bones). If the thumbnail fails, the zip still has the .glb.
+- `zipFiles()` in export.js writes multi-file zips (stored); `zipSingleFile()` kept as a wrapper.
+- "Default movements" removed from the animation menu (a Wonda platform field, not an animation); its clips removed; `anims/extract_wonda_clips.py` skips it.
+- Test: `test/t_export_zip.py` stubs the downloads capability, exports, unpacks the zip and saves the thumbnails (checked on 8 avatars incl. child, teen in the Large gown, elderly).
+
+## 7 Dec: thumbnail like the platform's (staging 1796632248-c264)
+- Elie sent 4 Wonda platform thumbnails (Blender "RenderAPI", 800×800 transparent PNG) as the reference. `thumbnail.png` now matches them:
+  - 800×800, transparent; standing in the platform's Neutral pose (first frame of `clips/wonda/{F,M}/Neutral_loop.json`), arms 20% back towards rest so they sit a little away from the body; hips square to the camera; head turned back to its rest orientation, eyes at rest: looking straight ahead.
+  - One fixed camera for adults like the platform (frame covers 1.03 m, top at 1.928 m, fov 24°): a man's hair top at ~9%, women lower, cut around the belt, so heights still read. Children and teens: same camera scaled by head height / 1.7 m.
+  - Lights: soft warm-white front key, orange rim from the right, blue rim from the left, low hemisphere; AgX tone mapping, exposure 1.2.
+- `renderBustThumbnail(glb, male, child)`; export.js passes sex and `isChildStage()`.
+- Checked with `test/t_export_zip.py` side by side with the references (woman, man in a white coat, elderly woman, woman in a shirt, child).
+
+## 7 Dec, 09:50: upright thumbnail, Neutral by default, live (staging 1796633241-1f98, live 1796633306-9ded)
+- Elie: the women's thumbnails were slightly bent. Cause: the women's Neutral pose has a sideways hip sway; with the hips squared to the camera, the spine's sideways bend left the upper body leaning. Now Spine/Spine1/Spine2/Neck keep only their forward/back bend, and the arms are set symmetrically (upper arm 11° away from the body, a little forward, forearm bent slightly forward) instead of the clip's asymmetric arms; hands and fingers still come from the clip. Code: `poseNeutral()` / `poseArms()` in js/thumbnail.js.
+- Neutral plays by default when the Lab opens (`window.__LAB_DEFAULT_ANIM` in data/animations.js) and after preset changes, until the user picks another animation (including "Rest pose"), which then sticks (ui.js `state.animChosen`). Test: `test/t_defanim.py`.
+- Elie's go: published to live with the export changes (`_female`/`_male` .glb name, thumbnail.png, no "Default movements"). Served hashes of index.html, js/export.js, js/thumbnail.js, js/ui.js, data/animations.js, data/manifest.js match the local files.
+
+## 7 Dec, 10:05: brighter thumbnail front (staging 1796634190-a2ca)
+- Elie: thumbnails a bit too dark in front, the right side in particular. Front key 2.3 → 2.9, plus a warm-white front fill from the right of the image (1.3, at x 2.6). Lit pixels about 15% brighter overall, 20% on the right half; rims unchanged.
+- Then (Elie: "let's do 25% brighter and publish"): key 3.7, fill 1.7, exposure 1.3; lit pixels +25% on average vs the 9:48 live version (dark clothes more, white coats less: AgX keeps highlights from clipping). Staging 1796634878-9539, live 1796634879-99e2.

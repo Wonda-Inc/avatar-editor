@@ -1,0 +1,495 @@
+{
+ "note": "Hairstyles for the Avatar Lab: mesh in kits/hair_<sex>.glb (bind pose, 100% Head bone), painted scalp hair in hair/layers/<id>.png. Built by hairswap/tools/build_hairkit.py.",
+ "styles": [
+  {
+   "id": "Female001",
+   "sex": "f",
+   "mesh": "hair_Female001",
+   "paint": false,
+   "hair": "Side Shave",
+   "also": [],
+   "label": "Side shave \u00b7 Female001"
+  },
+  {
+   "id": "Female002",
+   "sex": "f",
+   "mesh": "hair_Female002",
+   "paint": false,
+   "hair": "Mic-Wavy",
+   "also": [],
+   "label": "Mic wavy \u00b7 Female002"
+  },
+  {
+   "id": "Female003",
+   "sex": "f",
+   "mesh": "hair_Female003",
+   "paint": true,
+   "hair": "Short-Pixie",
+   "also": [],
+   "label": "Short pixie \u00b7 Female003"
+  },
+  {
+   "id": "Female004",
+   "sex": "f",
+   "mesh": "hair_Female004",
+   "paint": false,
+   "hair": "Ponytail-Braids",
+   "also": [],
+   "label": "Ponytail braids \u00b7 Female004"
+  },
+  {
+   "id": "Female005",
+   "sex": "f",
+   "mesh": "hair_Female005",
+   "paint": false,
+   "hair": "Bun",
+   "also": [],
+   "label": "Bun \u00b7 Female005"
+  },
+  {
+   "id": "Female006",
+   "sex": "f",
+   "mesh": "hair_Female006",
+   "paint": false,
+   "hair": "Mid-Bob",
+   "also": [],
+   "label": "Mid bob \u00b7 Female006"
+  },
+  {
+   "id": "Female007",
+   "sex": "f",
+   "mesh": "hair_Female007",
+   "paint": false,
+   "hair": "Ponytail-braids",
+   "also": [],
+   "label": "Ponytail braids \u00b7 Female007"
+  },
+  {
+   "id": "Female008",
+   "sex": "f",
+   "mesh": "hair_Female008",
+   "paint": false,
+   "hair": "Mid-Bob",
+   "also": [],
+   "label": "Mid bob \u00b7 Female008"
+  },
+  {
+   "id": "Female009",
+   "sex": "f",
+   "mesh": "hair_Female009",
+   "paint": false,
+   "hair": "Short",
+   "also": [],
+   "label": "Short \u00b7 Female009"
+  },
+  {
+   "id": "Female010",
+   "sex": "f",
+   "mesh": "hair_Female010",
+   "paint": false,
+   "hair": "Mid-Bob",
+   "also": [],
+   "label": "Mid bob \u00b7 Female010"
+  },
+  {
+   "id": "Female011",
+   "sex": "f",
+   "mesh": "hair_Female011",
+   "paint": false,
+   "hair": "Long+shaved",
+   "also": [],
+   "label": "Long and shaved \u00b7 Female011"
+  },
+  {
+   "id": "Female012",
+   "sex": "f",
+   "mesh": "hair_Female012",
+   "paint": false,
+   "hair": "Ponytail-braids1",
+   "also": [],
+   "label": "Ponytail braids 1 \u00b7 Female012"
+  },
+  {
+   "id": "Female013",
+   "sex": "f",
+   "mesh": "hair_Female013",
+   "paint": false,
+   "hair": "Twin-Bob",
+   "also": [],
+   "label": "Twin bob \u00b7 Female013"
+  },
+  {
+   "id": "Female014",
+   "sex": "f",
+   "mesh": "hair_Female014",
+   "paint": false,
+   "hair": "Ponytail-braids2",
+   "also": [],
+   "label": "Ponytail braids 2 \u00b7 Female014"
+  },
+  {
+   "id": "Female015",
+   "sex": "f",
+   "mesh": "hair_Female015",
+   "paint": true,
+   "hair": "Short-Pixie",
+   "also": [],
+   "label": "Short pixie \u00b7 Female015"
+  },
+  {
+   "id": "Female016",
+   "sex": "f",
+   "mesh": "hair_Female016",
+   "paint": true,
+   "hair": "Ponytail-braids3",
+   "also": [],
+   "label": "Ponytail braids 3 \u00b7 Female016"
+  },
+  {
+   "id": "Female017",
+   "sex": "f",
+   "mesh": "hair_Female017",
+   "paint": false,
+   "hair": "Mid-Feathered",
+   "also": [],
+   "label": "Mid feathered \u00b7 Female017"
+  },
+  {
+   "id": "Female018",
+   "sex": "f",
+   "mesh": "hair_Female018",
+   "paint": false,
+   "hair": "Ponytail-braids3",
+   "also": [],
+   "label": "Ponytail braids 3 \u00b7 Female018"
+  },
+  {
+   "id": "Female019",
+   "sex": "f",
+   "mesh": "hair_Female019",
+   "paint": false,
+   "hair": "Mid-Bob",
+   "also": [],
+   "label": "Mid bob \u00b7 Female019"
+  },
+  {
+   "id": "Female020",
+   "sex": "f",
+   "mesh": "hair_Female020",
+   "paint": false,
+   "hair": "Ponytail-twin-buns",
+   "also": [],
+   "label": "Ponytail twin buns \u00b7 Female020"
+  },
+  {
+   "id": "Female021",
+   "sex": "f",
+   "mesh": "hair_Female021",
+   "paint": false,
+   "hair": "Mid-Free",
+   "also": [],
+   "label": "Mid free \u00b7 Female021"
+  },
+  {
+   "id": "Female022",
+   "sex": "f",
+   "mesh": "hair_Female022",
+   "paint": true,
+   "hair": "Short-Afro",
+   "also": [],
+   "label": "Short afro \u00b7 Female022"
+  },
+  {
+   "id": "Female023",
+   "sex": "f",
+   "mesh": "hair_Female023",
+   "paint": true,
+   "hair": "Long-Bob",
+   "also": [],
+   "label": "Long bob \u00b7 Female023"
+  },
+  {
+   "id": "Female024",
+   "sex": "f",
+   "mesh": "hair_Female024",
+   "paint": false,
+   "hair": "Mid-Bob",
+   "also": [],
+   "label": "Mid bob \u00b7 Female024"
+  },
+  {
+   "id": "Female025",
+   "sex": "f",
+   "mesh": "hair_Female025",
+   "paint": true,
+   "hair": "Mid-Afro2",
+   "also": [],
+   "label": "Mid afro 2 \u00b7 Female025"
+  },
+  {
+   "id": "Female026",
+   "sex": "f",
+   "mesh": "hair_Female026",
+   "paint": false,
+   "hair": "Long-neutral",
+   "also": [],
+   "label": "Long neutral \u00b7 Female026"
+  },
+  {
+   "id": "Female027",
+   "sex": "f",
+   "mesh": "hair_Female027",
+   "paint": true,
+   "hair": "Long-wavy",
+   "also": [],
+   "label": "Long wavy \u00b7 Female027"
+  },
+  {
+   "id": "Female028",
+   "sex": "f",
+   "mesh": "hair_Female028",
+   "paint": false,
+   "hair": "Long-Bun",
+   "also": [],
+   "label": "Long bun \u00b7 Female028"
+  },
+  {
+   "id": "Female029",
+   "sex": "f",
+   "mesh": "hair_Female029",
+   "paint": false,
+   "hair": "Ponytail",
+   "also": [],
+   "label": "Ponytail \u00b7 Female029"
+  },
+  {
+   "id": "Male001",
+   "sex": "m",
+   "mesh": "hair_Male001",
+   "paint": false,
+   "hair": "Messy",
+   "also": [],
+   "label": "Messy \u00b7 Male001"
+  },
+  {
+   "id": "Male002",
+   "sex": "m",
+   "mesh": "hair_Male002",
+   "paint": true,
+   "hair": "Curly",
+   "also": [],
+   "label": "Curly \u00b7 Male002"
+  },
+  {
+   "id": "Male003",
+   "sex": "m",
+   "mesh": "hair_Male003",
+   "paint": false,
+   "hair": "Messy",
+   "also": [],
+   "label": "Messy \u00b7 Male003"
+  },
+  {
+   "id": "Male004",
+   "sex": "m",
+   "mesh": "hair_Male004",
+   "paint": true,
+   "hair": "Curly",
+   "also": [],
+   "label": "Curly \u00b7 Male004"
+  },
+  {
+   "id": "Male005",
+   "sex": "m",
+   "mesh": "hair_Male005",
+   "paint": false,
+   "hair": "Short",
+   "also": [],
+   "label": "Short \u00b7 Male005"
+  },
+  {
+   "id": "Male006",
+   "sex": "m",
+   "mesh": "hair_Male006",
+   "paint": true,
+   "hair": "Side Part",
+   "also": [],
+   "label": "Side part \u00b7 Male006"
+  },
+  {
+   "id": "Male007",
+   "sex": "m",
+   "mesh": null,
+   "paint": true,
+   "label": "Short (painted) \u00b7 Male007",
+   "hair": "Short"
+  },
+  {
+   "id": "Male008",
+   "sex": "m",
+   "mesh": "hair_Male006",
+   "paint": true,
+   "hair": "Side Part",
+   "also": [],
+   "label": "Side part \u00b7 Male008"
+  },
+  {
+   "id": "Male009",
+   "sex": "m",
+   "mesh": "hair_Male009",
+   "paint": true,
+   "hair": "Short",
+   "also": [],
+   "label": "Short \u00b7 Male009"
+  },
+  {
+   "id": "Male010",
+   "sex": "m",
+   "mesh": "hair_Male010",
+   "paint": true,
+   "hair": "Curly",
+   "also": [],
+   "label": "Curly \u00b7 Male010"
+  },
+  {
+   "id": "Male011",
+   "sex": "m",
+   "mesh": "hair_Male011",
+   "paint": true,
+   "hair": "Short",
+   "also": [],
+   "label": "Short \u00b7 Male011"
+  },
+  {
+   "id": "Male012",
+   "sex": "m",
+   "mesh": "hair_Male012",
+   "paint": false,
+   "hair": "Curly",
+   "also": [],
+   "label": "Curly \u00b7 Male012"
+  },
+  {
+   "id": "Male013",
+   "sex": "m",
+   "mesh": "hair_Male013",
+   "paint": true,
+   "hair": "Short",
+   "also": [],
+   "label": "Short \u00b7 Male013"
+  },
+  {
+   "id": "Male014",
+   "sex": "m",
+   "mesh": "hair_Male014",
+   "paint": false,
+   "hair": "Side Part",
+   "also": [],
+   "label": "Side part \u00b7 Male014"
+  },
+  {
+   "id": "Male015",
+   "sex": "m",
+   "mesh": "hair_Male015",
+   "paint": false,
+   "hair": "Short",
+   "also": [],
+   "label": "Short \u00b7 Male015"
+  },
+  {
+   "id": "Male016",
+   "sex": "m",
+   "mesh": "hair_Male016",
+   "paint": false,
+   "hair": "Medium",
+   "also": [],
+   "label": "Medium \u00b7 Male016"
+  },
+  {
+   "id": "Male017",
+   "sex": "m",
+   "mesh": "hair_Male017",
+   "paint": false,
+   "hair": "Side Part",
+   "also": [],
+   "label": "Side part \u00b7 Male017"
+  },
+  {
+   "id": "Male018",
+   "sex": "m",
+   "mesh": null,
+   "paint": true,
+   "label": "Short (painted) \u00b7 Male018",
+   "hair": "Short"
+  },
+  {
+   "id": "Male019",
+   "sex": "m",
+   "mesh": "hair_Male019",
+   "paint": true,
+   "hair": "Side Part",
+   "also": [],
+   "label": "Side part \u00b7 Male019"
+  },
+  {
+   "id": "Male020",
+   "sex": "m",
+   "mesh": "hair_Male020",
+   "paint": true,
+   "hair": "Short",
+   "also": [],
+   "label": "Short \u00b7 Male020"
+  },
+  {
+   "id": "Male021",
+   "sex": "m",
+   "mesh": null,
+   "paint": true,
+   "label": "Crop (painted) \u00b7 Male021",
+   "hair": ""
+  },
+  {
+   "id": "Male022",
+   "sex": "m",
+   "mesh": "hair_Male022",
+   "paint": false,
+   "hair": "",
+   "also": [],
+   "label": "Buzz cut \u00b7 Male022"
+  },
+  {
+   "id": "Male024",
+   "sex": "m",
+   "mesh": "hair_Male024",
+   "paint": false,
+   "hair": "Short",
+   "also": [],
+   "label": "Short \u00b7 Male024"
+  }
+ ],
+ "bald": [
+  "Female003",
+  "Female015",
+  "Female016",
+  "Female022",
+  "Female023",
+  "Female025",
+  "Female027",
+  "Male002",
+  "Male004",
+  "Male006",
+  "Male007",
+  "Male008",
+  "Male009",
+  "Male010",
+  "Male011",
+  "Male013",
+  "Male014",
+  "Male018",
+  "Male019",
+  "Male020",
+  "Male021",
+  "Male022",
+  "Male023"
+ ]
+}

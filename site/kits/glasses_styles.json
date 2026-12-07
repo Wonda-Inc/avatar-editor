@@ -1,0 +1,87 @@
+{
+ "note": "Glasses for the Avatar Lab: meshes in kits/glasses.json, in the bind pose of their source sex, Head bone only. Men wear them 0.09 m higher and 0.015 m further back than women (maleOffset). Built by hairswap/tools/build_glasseskit.py.",
+ "maleOffset": [
+  0.0,
+  0.09,
+  -0.015
+ ],
+ "styles": [
+  {
+   "id": "Female004",
+   "sex": "f",
+   "mesh": "glasses_Female004",
+   "also": [],
+   "label": "Glasses 1 \u00b7 Female004"
+  },
+  {
+   "id": "Female005",
+   "sex": "f",
+   "mesh": "glasses_Female005",
+   "also": [
+    "Female012",
+    "Male005"
+   ],
+   "label": "Glasses 2 \u00b7 Female005, Female012, Male005"
+  },
+  {
+   "id": "Female008",
+   "sex": "f",
+   "mesh": "glasses_Female008",
+   "also": [],
+   "label": "Glasses 3 \u00b7 Female008"
+  },
+  {
+   "id": "Female009",
+   "sex": "f",
+   "mesh": "glasses_Female009",
+   "also": [
+    "Male004"
+   ],
+   "label": "Glasses 4 \u00b7 Female009, Male004"
+  },
+  {
+   "id": "Female016",
+   "sex": "f",
+   "mesh": "glasses_Female016",
+   "also": [
+    "Female019",
+    "Female029",
+    "Male014",
+    "Male018"
+   ],
+   "label": "Glasses 5 \u00b7 Female016, Female019, Female029, Male014, Male018"
+  },
+  {
+   "id": "Female024",
+   "sex": "f",
+   "mesh": "glasses_Female024",
+   "also": [
+    "Female028",
+    "Male006",
+    "Male020"
+   ],
+   "label": "Glasses 6 \u00b7 Female024, Female028, Male006, Male020"
+  },
+  {
+   "id": "Female026",
+   "sex": "f",
+   "mesh": "glasses_Female026",
+   "also": [],
+   "label": "Glasses 7 \u00b7 Female026"
+  },
+  {
+   "id": "Male008",
+   "sex": "m",
+   "mesh": "glasses_Male008",
+   "also": [],
+   "label": "Glasses 8 \u00b7 Male008"
+  },
+  {
+   "id": "Male016",
+   "sex": "m",
+   "mesh": "glasses_Male016",
+   "also": [],
+   "label": "Glasses 9 \u00b7 Male016"
+  }
+ ]
+}
