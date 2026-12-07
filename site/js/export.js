@@ -247,27 +247,26 @@ export async function initExport() {
           // Wonda import (Elie, 4 Dec 2026): the .glb name ends in _female or _male, and the zip carries
           // thumbnail.png (bust, transparent background).
           let glbName = i + "_" + (state.flags && state.flags.male ? "male" : "female") + ".glb";
+          // Same zip everywhere (Elie, 7 Dec 2026): through claude.ai's downloads capability when the Lab runs
+          // as an artifact, as an ordinary browser download anywhere else (GitHub Pages, a local copy).
+          setStatus("Rendering thumbnail\u2026");
+          let files = [{ name: glbName, data: new Uint8Array(n) }];
+          try {
+            files.push({ name: "thumbnail.png", data: await renderBustThumbnail(n, !!(state.flags && state.flags.male), isChildStage()) });
+          } catch (err) {
+            console.warn("thumbnail failed", err);
+          }
+          let zipName = "wonda-avatar-" + i + ".zip";
+          let zip = zipFiles(files);
           if (t) {
-            setStatus("Rendering thumbnail\u2026");
-            let files = [{ name: glbName, data: new Uint8Array(n) }];
-            try {
-              files.push({ name: "thumbnail.png", data: await renderBustThumbnail(n, !!(state.flags && state.flags.male), isChildStage()) });
-            } catch (err) {
-              console.warn("thumbnail failed", err);
-            }
-            await t.save({
-              filename: "wonda-avatar-" + i + ".zip",
-              data: zipFiles(files),
-            });
+            await t.save({ filename: zipName, data: zip });
           } else {
             let r = document.createElement("a");
-            r.href = URL.createObjectURL(
-              new Blob([n], {
-                type: "model/gltf-binary",
-              }),
-            );
-            r.download = glbName;
+            r.href = URL.createObjectURL(new Blob([zip], { type: "application/zip" }));
+            r.download = zipName;
+            document.body.appendChild(r);
             r.click();
+            r.remove();
             setTimeout(() => URL.revokeObjectURL(r.href), 5e3);
           }
           setStatus("");

@@ -126,3 +126,10 @@ Start any work on the new editor layout from here, not from `lab-src/` (see "Dif
 ## 7 Dec, 10:05: brighter thumbnail front (staging 1796634190-a2ca)
 - Elie: thumbnails a bit too dark in front, the right side in particular. Front key 2.3 → 2.9, plus a warm-white front fill from the right of the image (1.3, at x 2.6). Lit pixels about 15% brighter overall, 20% on the right half; rims unchanged.
 - Then (Elie: "let's do 25% brighter and publish"): key 3.7, fill 1.7, exposure 1.3; lit pixels +25% on average vs the 9:48 live version (dark clothes more, white coats less: AgX keeps highlights from clipping). Staging 1796634878-9539, live 1796634879-99e2.
+
+## 7 Dec, 11:20: export zip outside claude.ai (staging 1796638719-59f6)
+- Elie: first step towards hosting the Lab on a Wonda URL (GitHub Pages). Outside claude.ai (no downloads capability) the Export button used to download the bare .glb; it now builds the same zip (`<avatar>_female|_male.glb` + `thumbnail.png`) and downloads it as an ordinary browser download. Inside claude.ai nothing changes (checked: same zip, same sizes).
+- Export hint text updated (thumbnail.png: 800×800, transparent background).
+- Test: `test/t_export_download.py` (no claude.ai capability, catches the browser download and unpacks it).
+- Live Lab not updated (the claude.ai path is unchanged there; only the hint text differs).
+- Still needed for GitHub Pages: an avatar list pointing to the "path (master GLB)" links of the master sheet (Wonda's content server allows cross-site loading), and a deploy workflow.

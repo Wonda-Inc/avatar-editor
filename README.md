@@ -12,6 +12,8 @@ The Lab is a static site (ES modules, three.js r187, no build step) published as
 - `<avatar>_female.glb` or `<avatar>_male.glb`: the avatar in rest pose, with the chosen shape, proportions, colours and outfit baked in, and the recipe in `asset.extras.wonda_avatar`.
 - `thumbnail.png`: 800×800, transparent background, upright in the platform's Neutral pose, looking straight ahead, framed and lit like the platform's own thumbnails.
 
+The zip is the same wherever the Lab runs: saved through claude.ai's downloads feature in the artifact, and as an ordinary browser download anywhere else (GitHub Pages, a local copy).
+
 `Export > Copy recipe` copies the same recipe as JSON. Animations are not exported: they are set in the platform.
 
 ## Folders
@@ -38,6 +40,7 @@ cd test
 LABROOT=../site OUT=/tmp/lab-full python3 t_full.py             # smoke test, ~3 min
 LABROOT=../site OUT=/tmp/lab-shell python3 t_shell.py           # layout and editor
 LABROOT=../site MDIR=<folder of real avatar files> OUT=/tmp/zip python3 t_export_zip.py Female009_Shirt Male013_Scrub
+LABROOT=../site MDIR=<folder of real avatar files> OUT=/tmp/dl python3 t_export_download.py Female009_Shirt   # same export outside claude.ai
 ```
 - The harness serves two stand-in bodies (Female010 / Male009) for every preset. Anything that depends on the preset's own meshes (glasses, outfit, hair colour, beard, export, thumbnail) needs real avatar files: set `MDIR` to a folder of `<Avatar_Label>.json` files (`{"gz": base64 gzipped GLB}`) made from the separate-mesh masters; `test/blobmap.json` maps avatar labels to the staging artifact's file ids.
 - Expected 404s in `t_full.py`: probes for optional hair and beard layer files.
