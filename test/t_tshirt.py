@@ -29,7 +29,7 @@ for who, key in (('F', 'Female024_Shirt'), ('M', 'Male009_Tee-shirt')):
         add('F_preg', "(()=>{const s=document.querySelector('#pregnancy');if(s){s.value=s.max||1;s.dispatchEvent(new Event('input'));s.dispatchEvent(new Event('change'))}})()", 2500, "document.querySelector('#pregnancy')&&document.querySelector('#pregnancy').value")
         add('F_preg_side', click('#view-side'), 1500)
         add('F_preg_off', "(()=>{const s=document.querySelector('#pregnancy');if(s){s.value=0;s.dispatchEvent(new Event('input'));s.dispatchEvent(new Event('change'))}})()" + ";" + click('#view-body'), 2000)
-    add(f'{who}_recipe', None, 200, "import('./js/export.js').then(m=>{const r=m.recipeObject();return {outfit:r.settings.outfit, body:r.body_size, sex:r.sex}})")
+    add(f'{who}_recipe', None, 200, "import('./js/export.js').then(m=>{const r=m.recipeObject();return {outfit:r.settings.outfit, body:r.body_size, gender:r.gender}})")
 logs, res = harness.run(steps, OUT)
 print(json.dumps(res, indent=1))
 print('\n'.join(l for l in logs if 'layers/' not in l))

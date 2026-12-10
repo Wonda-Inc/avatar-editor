@@ -76,6 +76,7 @@
   .check input { width: auto; accent-color: var(--accent); }
   .swatches { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
   .sw { width: 26px; height: 26px; flex: none; padding: 0; border-radius: 50%; background: var(--c); border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--line2); }
+  .sw.sw-split { background: linear-gradient(135deg, var(--c) 50%, var(--c2) 50%); }
   .sw-orig { display: grid; place-items: center; background: var(--bg); color: var(--muted); }
   .sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
   #outfitcolour-name { font-weight: 400; color: var(--muted); }
@@ -99,6 +100,9 @@
   .seg button:hover, .seg3 button:hover { border-color: var(--accent); }
   .seg button[aria-pressed="true"], .seg3 button[aria-pressed="true"], .tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
   /* ui.js sets an inline column count on the outfit group: the tile grid keeps its own */
+  #row-outfit .tile.tab-off { display: none; }
+  #outfit-groups { margin-top: 4px; }
+  .outfit-empty { margin: 12px 0 0; }
   .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; margin-top: 14px; }
   .tile { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 12px 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; min-height: 76px; }
   .tile:hover { border-color: var(--accent); }
@@ -160,6 +164,19 @@
   .square .th { aspect-ratio: 1 / 1; }
   .wide .th { aspect-ratio: 2 / 1; }
   .portrait .th, #row-outfit .th { aspect-ratio: 4 / 5; }
+  /* captions on the picture (Elie, 8 Dec 2026): every tile has its picture's size, whatever the text length */
+  .tile.pick, body.has-tiles #row-outfit .tile { position: relative; padding: 4px; }
+  .tile .ov { position: absolute; left: 7px; right: 7px; bottom: 7px; display: flex; flex-direction: column; gap: 1px; padding: 4px 6px 5px; border-radius: 6px; background: color-mix(in srgb, var(--panel) 80%, transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 1px 3px rgba(0,0,0,.12); pointer-events: none; text-align: left; }
+  .tile .ov .tc { padding: 0; -webkit-line-clamp: 2; }
+  .portrait .tile.pick .ov .tc, .tile-grid.grouped .ov .tc { -webkit-line-clamp: 3; font-size: 11px; line-height: 1.2; }
+  .portrait .tile .ov, .tile-grid.grouped .tile .ov { padding: 3px 5px 4px; }
+  #row-outfit .tile .ov .tn { padding: 0; font-size: 12.5px; }
+  #row-outfit .tile .ov .ts { padding: 0; font-size: 11px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tile .ov .why { margin: 0; padding: 0; }
+  .tile:disabled .ov .tn, .tile:disabled .ov .ts, .tile:disabled .ov .tc { opacity: .6; }
+  /* pictures whose bottom matters (jaw, brows, glasses, beards): caption under the picture, two lines kept free */
+  .tile-grid.below .tile .ov { position: static; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 5px 2px 1px; }
+  .tile-grid.below .tile .ov .tc { min-height: 2.5em; }
   .th-none { background: repeating-linear-gradient(45deg, var(--bg), var(--bg) 6px, var(--line) 6px, var(--line) 7px); }
   .badge-preset { display: inline-block; font-size: 10px; font-weight: 600; color: var(--accent-text); background: var(--accent-soft); border-radius: 4px; padding: 0 4px; margin-right: 2px; vertical-align: 1px; }
   #row-outfit .tile { padding: 4px 4px 8px; }
@@ -337,7 +354,7 @@
       <section role="tabpanel" id="panel-outfit" aria-labelledby="tab-outfit" hidden>
         <h2>Outfit</h2>
         <p class="hint">These outfits fit every avatar, in three body sizes (Person tab). More outfits will be added here.</p>
-        <div class="fxrow" id="row-outfit"><div class="tiles" role="group" aria-label="Outfit"><button type="button" class="tile" data-outfit="" aria-pressed="true"><span class="tn" id="preset-outfit">Preset outfit</span><span class="ts">From the preset</span></button><button type="button" class="tile" data-outfit="gown" aria-pressed="false"><span class="tn">Patient</span><span class="ts">Hospital gown</span></button><button type="button" class="tile" data-outfit="scrubs" aria-pressed="false"><span class="tn">Doctor</span><span class="ts">White coat, top, trousers, gloves</span></button><button type="button" class="tile" data-outfit="nurse" aria-pressed="false"><span class="tn">Nurse</span><span class="ts">Scrubs in 4 colours</span></button><button type="button" class="tile" data-outfit="tshirt" aria-pressed="false"><span class="tn">T-shirt</span><span class="ts">Tee in 5 colours, black trousers, trainers</span></button></div></div>
+        <div class="fxrow" id="row-outfit"><div class="tiles" role="group" aria-label="Outfit"><button type="button" class="tile" data-outfit="" aria-pressed="true"><span class="tn" id="preset-outfit">Preset outfit</span><span class="ts">From the preset</span></button><button type="button" class="tile" data-outfit="gown" data-group="Healthcare" aria-pressed="false"><span class="tn">Patient</span><span class="ts">Hospital gown</span></button><button type="button" class="tile" data-outfit="scrubs" data-group="Healthcare" aria-pressed="false"><span class="tn">Doctor</span><span class="ts">White coat, top, trousers, gloves</span></button><button type="button" class="tile" data-outfit="nurse" data-group="Healthcare" aria-pressed="false"><span class="tn">Nurse</span><span class="ts">Scrubs in 4 colours</span></button><button type="button" class="tile" data-outfit="tshirt" data-group="Everyday" aria-pressed="false"><span class="tn">T-shirt</span><span class="ts">Tee in 5 colours, black trousers, trainers</span></button><button type="button" class="tile" data-outfit="hoodie" data-group="Everyday" aria-pressed="false"><span class="tn">Hoodie</span><span class="ts">Hoodie in 6 colours, black trousers, trainers</span></button><button type="button" class="tile" data-outfit="cardigan" data-group="Everyday" aria-pressed="false"><span class="tn">Cardigan</span><span class="ts">Knit cardigan in 5 colours, turtleneck, black trousers</span></button><button type="button" class="tile" data-outfit="shirt" data-group="Business" aria-pressed="false"><span class="tn">Shirt</span><span class="ts">Shirt and trousers, 5 colour pairs</span></button></div></div>
         <div class="fxrow" id="row-outfitcolour" hidden><h3>Colour <span class="muted" id="outfitcolour-name"></span></h3><div class="swatches" id="outfit-swatches" role="group" aria-label="Outfit colour"></div></div>
         <p class="hint">Greyed options say why. Choosing Child or Teen puts the preset's outfit back.</p>
         <p class="hint credit">Patient outfit: legs and socks based on "ReadyPlayerMe - Beachgirls: Jenny" and "ReadyPlayerMe - Fantasy Girls: Charlotte" by anonim, CC BY 4.0.</p>

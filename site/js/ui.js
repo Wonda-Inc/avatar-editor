@@ -24,6 +24,7 @@ import { applyBeard, drawEyes } from "./textures.js";
 import { byId, setWhy } from "./util.js";
 import { setBrows } from "./faces.js";
 import { outfitColours } from "./outfit-colour.js";
+import { setView, updateCamera } from "./camera.js";
 
 export function setStatus(s) {
   byId("status").textContent = s;
@@ -68,8 +69,9 @@ function syncOutfitColours() {
     return;
   }
   const box = byId("outfit-swatches");
-  if (row.dataset.for !== state.settings.outfit) {
-    row.dataset.for = state.settings.outfit;
+  const forKey = state.settings.outfit + (state.flags.male ? ":m" : ":f");
+  if (row.dataset.for !== forKey) {
+    row.dataset.for = forKey;
     box.replaceChildren(
       ...list.map((c) => {
         const b = document.createElement("button");
@@ -77,6 +79,12 @@ function syncOutfitColours() {
         b.className = "sw";
         b.dataset.ocolour = c.id;
         b.style.setProperty("--c", c.hex);
+        if (c.hex2) {
+          // two-part colourway (shirt · trousers): the swatch is split; the kit's own colours differ by sex
+          const h2 = typeof c.hex2 === "string" ? c.hex2 : c.hex2[state.flags.male ? "male" : "female"];
+          b.classList.add("sw-split");
+          b.style.setProperty("--c2", h2);
+        }
         b.title = c.label;
         b.setAttribute("aria-label", c.label + (c.id ? "" : " (the outfit's own colour)"));
         b.onclick = () => {
@@ -136,7 +144,7 @@ export function syncControls() {
     }
     if (byId("row-body")) {
       byId("row-body").hidden = false;
-      setWhy(byId("row-body"), state.flags.body ? "" : "Comes with the Patient, Doctor and Nurse outfits (Outfit tab). Other outfits keep the preset's body.");
+      setWhy(byId("row-body"), state.flags.body ? "" : "Comes with the outfits in the Outfit tab (Patient, Doctor, Nurse, T-shirt, Hoodie, Cardigan, Shirt). A preset's own outfit keeps its body.");
     }
     document.querySelectorAll("[data-body]").forEach((s) => {
       s.disabled = !state.flags.body;
@@ -508,26 +516,10 @@ export async function main() {
   for (let t of Object.keys(FACE_SLIDER_MORPHS)) {
     byId(t).oninput = applyFaceSliders;
   }
-  byId("view-body").onclick = () => {
-    camera.position.set(0.6, 1.3, 4.2);
-    controls.target.set(0, 0.95, 0);
-    controls.update();
-  };
-  byId("view-side").onclick = () => {
-    camera.position.set(4, 1.25, 1);
-    controls.target.set(0, 0.95, 0);
-    controls.update();
-  };
-  byId("view-face").onclick = () => {
-    let t = state.model && state.model.getObjectByName("Head");
-    let n = new THREE.Vector3(0, 1.5, 0);
-    if (t) {
-      t.getWorldPosition(n);
-    }
-    camera.position.set(n.x + 0.15, n.y + 0.1, n.z + 1);
-    controls.target.set(n.x, n.y + 0.07, n.z);
-    controls.update();
-  };
+  // camera chips: smooth moves, face close-up follows the head (js/camera.js, 8 Dec 2026)
+  byId("view-body").onclick = () => setView("body");
+  byId("view-side").onclick = () => setView("side");
+  byId("view-face").onclick = () => setView("face");
   let e = new URLSearchParams(location.search);
   if (e.get("anim")) {
     let t = [...byId("anim").options].find((n) => n.text === e.get("anim"));
@@ -603,6 +595,7 @@ export async function main() {
       if (state.faceIdle) {
         state.faceIdle.update(t);
       }
+      updateCamera(t);
     }
     renderer.render(scene, camera);
   });

@@ -117,6 +117,7 @@ export function sameShape(kind, a, b) {
 // Reason line shown under a greyed control (step 4); "" removes it.
 export function setWhy(el, text) {
   if (!el) return;
+  el = el.querySelector(":scope > .ov") || el; // tiles with the caption on the picture: the reason goes there too
   let w = el.querySelector(":scope > .why");
   if (!text) {
     if (w) w.remove();

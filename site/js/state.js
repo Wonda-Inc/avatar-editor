@@ -92,6 +92,44 @@ export const OUTFIT_COLOURS = {
       { id: "wine", label: "Wine", hex: "#7a2a40" },
     ],
   },
+  // 8 Dec 2026 (Elie: no grey). Hoodie: white drawstrings kept.
+  hoodie: {
+    parts: ["Wolf3D_Outfit_Top"],
+    keepNeutral: true,
+    colours: [
+      { id: "", label: "Yellow", hex: "#e39424" },
+      { id: "navy", label: "Navy", hex: "#2e4268" },
+      { id: "red", label: "Red", hex: "#a8322d" },
+      { id: "green", label: "Forest green", hex: "#2f5a3c" },
+      { id: "sky", label: "Sky blue", hex: "#7aa6d6" },
+      { id: "black", label: "Black", hex: "#26272a" },
+    ],
+  },
+  // Business shirt (10 Dec 2026, Elie: corporate colours): shirt and trousers coloured together; the swatch shows
+  // both. Own colours: white shirt with brown (women) or charcoal (men) trousers.
+  shirt: {
+    parts: ["Wolf3D_Outfit_Top", "Wolf3D_Outfit_Bottom"],
+    colours: [
+      { id: "", label: "Original", hex: "#eceef2", hex2: { female: "#6b5138", male: "#3b3f46" } },
+      { id: "blue", label: "Light blue · navy", hex: "#a9c3df", hex2: "#26324d", parts: { Wolf3D_Outfit_Top: "#a9c3df", Wolf3D_Outfit_Bottom: "#26324d" } },
+      { id: "black", label: "White · black", hex: "#eceef2", hex2: "#232427", parts: { Wolf3D_Outfit_Top: null, Wolf3D_Outfit_Bottom: "#232427" } },
+      { id: "pink", label: "Pale pink · charcoal", hex: "#e7c4c8", hex2: "#393c42", parts: { Wolf3D_Outfit_Top: "#e7c4c8", Wolf3D_Outfit_Bottom: "#393c42" } },
+      { id: "navy", label: "Navy · beige", hex: "#2f4166", hex2: "#b8a589", parts: { Wolf3D_Outfit_Top: "#2f4166", Wolf3D_Outfit_Bottom: "#b8a589" } },
+    ],
+  },
+  // Cardigan: the beige knit is barely more saturated than the white turtleneck under it, so "neutral" also uses
+  // brightness: score 2 x saturation - value, ramp -0.32 → -0.20 (knit ≈ 0, turtleneck and its shadows ≤ -0.35).
+  cardigan: {
+    parts: ["Wolf3D_Outfit_Top"],
+    keepNeutral: { sat: 2, val: 1, lo: -0.32, hi: -0.2 },
+    colours: [
+      { id: "", label: "Beige", hex: "#8f7a6b" },
+      { id: "navy", label: "Navy", hex: "#2e4268" },
+      { id: "wine", label: "Wine", hex: "#6e2433" },
+      { id: "green", label: "Forest green", hex: "#2f4a3a" },
+      { id: "rust", label: "Rust", hex: "#9a4a2f" },
+    ],
+  },
 };
 
 export function outfitAllowed(o) {

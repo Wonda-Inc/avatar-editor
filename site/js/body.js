@@ -147,6 +147,14 @@ export const OUTFIT_KITS = {
   // 7 Dec 2026: first everyday outfit kit (RPM tshirt-01 + pants-casual-01 + tennis-casual-02, real Thin/Medium/Large;
   // built by pipeline/outfit_kits/build_outfit_kit.py). All ages and pregnancy allowed.
   tshirt: { female: "kits/tshirt_female.json", male: "kits/tshirt_male.json", label: "T-shirt outfit", ownBodyMap: true },
+  // 8 Dec 2026: RPM hoodie-01-default / jacket-occasionwear-01 with the T-shirt's trousers and trainers
+  // (pipeline/outfit_kits/sources.json: which sizes are real and which are guessed).
+  hoodie: { female: "kits/hoodie_female.json", male: "kits/hoodie_male.json", label: "hoodie outfit", ownBodyMap: true },
+  cardigan: { female: "kits/cardigan_female.json", male: "kits/cardigan_male.json", label: "cardigan outfit", ownBodyMap: true },
+  // 10 Dec 2026: first Business kit, RPM fixed sets (women outfit-classic-06 = Female020_Shirt's, men outfit-classic-07 =
+  // Male018_Shirt's) with their own trousers and shoes, real Thin/Medium/Large. The set's body has its own UVs: skin
+  // colour painted, as for the Doctor.
+  shirt: { female: "kits/shirt_female.json", male: "kits/shirt_male.json", label: "shirt outfit", ownBodyMap: false },
 };
 
 export function outfitKit() {

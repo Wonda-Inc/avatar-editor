@@ -123,8 +123,8 @@ export function writeRecipeIntoGlb(s) {
   return a.buffer;
 }
 
-// "female" or "male": the source avatar's sex (manifest flags.male), used for the recipe and the export file name.
-export function avatarSex() {
+// "female" or "male": the source avatar's gender (manifest flags.male), used for the recipe and the export file name.
+export function avatarGender() {
   return state.flags && state.flags.male ? "male" : "female";
 }
 
@@ -133,8 +133,9 @@ export function recipeObject() {
   return {
     age_stage: state.settings.stage,
     height_m: state.exportHeight,
-    // Elie, 7 Dec 2026: the sex travels in the metadata too, not only in the file name's _female / _male suffix.
-    sex: avatarSex(),
+    // Elie, 7-8 Dec 2026: the gender travels in the metadata too, not only in the file name's _female / _male suffix
+    // (named "sex" in the 7 Dec release, "gender" since 8 Dec).
+    gender: avatarGender(),
     arm_clearance_deg: armClearanceDeg(),
     body_size: state.flags.body
       ? ["Thin", "Medium", "Large"][Math.round(+state.settings.body || 0) + 1]
@@ -253,7 +254,7 @@ export async function initExport() {
               .replace(/^-|-$/g, "") || "avatar";
           // Wonda import (Elie, 4 Dec 2026): the .glb name ends in _female or _male, and the zip carries
           // thumbnail.png (bust, transparent background).
-          let glbName = i + "_" + avatarSex() + ".glb";
+          let glbName = i + "_" + avatarGender() + ".glb";
           // Same zip everywhere (Elie, 7 Dec 2026): through claude.ai's downloads capability when the Lab runs
           // as an artifact, as an ordinary browser download anywhere else (GitHub Pages, a local copy).
           setStatus("Rendering thumbnail\u2026");

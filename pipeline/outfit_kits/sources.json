@@ -38,5 +38,184 @@
     }
    }
   }
+ },
+ "hoodie": {
+  "label": "Hoodie",
+  "note": "RPM hoodie-01-default (yellow) + pants-casual-01 (black) + tennis-casual-02 (blue). Women: three real sizes (same three assets). Men: Thin and Large real; Medium = trousers, shoes and body of the T-shirt kit's Medium source (same assets, same body shape) + the hoodie top guessed from Thin and Large (reference: T-shirt kit). Body shapes checked on the body mesh (the client sheet's \"Body shape level\" is unreliable for some garments).",
+  "sources": {
+   "female": {
+    "thin": {
+     "client_npc_id": "fe68f100-a055-11f0-8335-dbb8ba582246",
+     "rpm_body_shape": 0,
+     "master_glb": "https://content.spaces.wondavr.com/content/fe68f100-a055-11f0-8335-dbb8ba582246/68dfc3bd31d1fe24d0506751_base-Morphs-noTextureAtlas.glb"
+    },
+    "medium": {
+     "client_npc_id": "4a3e5bd0-95d8-11ef-960a-356532b92095",
+     "rpm_body_shape": 1,
+     "master_glb": "https://content.spaces.wondavr.com/content/4a3e5bd0-95d8-11ef-960a-356532b92095/6720a70ff4f2be13f38e5145_base-Morphs-noTextureAtlas.glb"
+    },
+    "large": {
+     "client_npc_id": "c3ed1440-40b4-11ef-9ef1-d74dc6d7b7f2",
+     "rpm_body_shape": 2,
+     "master_glb": "https://content.spaces.wondavr.com/content/c3ed1440-40b4-11ef-9ef1-d74dc6d7b7f2/6691c74f63703fb753242ed0_base-Morphs-noTextureAtlas.glb"
+    }
+   },
+   "male": {
+    "thin": {
+     "client_npc_id": "8076d120-c627-11f0-addb-a59a44741186",
+     "rpm_body_shape": 0,
+     "master_glb": "https://content.spaces.wondavr.com/content/8076d120-c627-11f0-addb-a59a44741186/691f36cd786317131cd723da_base-Morphs-noTextureAtlas.glb"
+    },
+    "medium": {
+     "top": {
+      "client_npc_id": "bb9eb1d0-11e4-11ef-86aa-db614060436a",
+      "rpm_body_shape": 1,
+      "master_glb": "https://content.spaces.wondavr.com/content/bb9eb1d0-11e4-11ef-86aa-db614060436a/664347cce6d7b4328f1c4ef9_base-Morphs-noTextureAtlas.glb"
+     },
+     "rest": {
+      "client_npc_id": "ff33d5c0-2895-11ef-a48e-63e43d4126ba",
+      "rpm_body_shape": 1,
+      "master_glb": "https://content.spaces.wondavr.com/content/ff33d5c0-2895-11ef-a48e-63e43d4126ba/66695b6e3e4908f3f8f9c479_base-Morphs-noTextureAtlas.glb"
+     }
+    },
+    "large": {
+     "client_npc_id": "d61fce50-751f-11f0-a29e-47ced93f2ad0",
+     "rpm_body_shape": 2,
+     "master_glb": "https://content.spaces.wondavr.com/content/d61fce50-751f-11f0-a29e-47ced93f2ad0/689744a37c6c17df664edba5_base-Morphs-noTextureAtlas.glb"
+    }
+   }
+  }
+ },
+ "cardigan": {
+  "label": "Cardigan",
+  "note": "RPM jacket-occasionwear-01-sweaterBeige (chunky knit cardigan over a white turtleneck) with pants-casual-01 (black) + tennis-casual-02 (blue) from the T-shirt kit sources. Women: Thin real (full outfit), Large real top (client avatar a60f3620, true shape 2) on the T-shirt kit's Large trousers/shoes/body, Medium guessed from Thin and Large. Men: only Thin is real (Male007's cardigan, true shape 0; the sheet's \"shape 1\" avatar is also shape 0, its \"shape 3\" avatar is shape 3): Medium and Large guessed from Thin only (less reliable: check renders).",
+  "sources": {
+   "female": {
+    "thin": {
+     "client_npc_id": "e0417960-2146-11f0-9e68-1d2f0e66b535",
+     "rpm_body_shape": 0,
+     "master_glb": "https://content.spaces.wondavr.com/content/e0417960-2146-11f0-9e68-1d2f0e66b535/680a986c74099e273d4b768f_base-Morphs-noTextureAtlas.glb"
+    },
+    "medium": {
+     "top": {
+      "guess": {
+       "from": [
+        "thin",
+        "large"
+       ],
+       "ref": "tshirt"
+      }
+     },
+     "rest": {
+      "client_npc_id": "f6a6e650-3e0f-11f0-8875-55fb7d466096",
+      "rpm_body_shape": 1,
+      "master_glb": "https://content.spaces.wondavr.com/content/f6a6e650-3e0f-11f0-8875-55fb7d466096/683ae19c0fd7e4abfd9e42bf_base-Morphs-noTextureAtlas.glb"
+     }
+    },
+    "large": {
+     "top": {
+      "client_npc_id": "a60f3620-fbf8-11ee-b86e-a5b48bdcd5a7",
+      "rpm_body_shape": 2,
+      "master_glb": "https://content.spaces.wondavr.com/content/a60f3620-fbf8-11ee-b86e-a5b48bdcd5a7/661d8181aaa958d48f3fc6ee_base-Morphs-noTextureAtlas.glb"
+     },
+     "rest": {
+      "client_npc_id": "4f4412f0-7520-11f0-a29e-47ced93f2ad0",
+      "rpm_body_shape": 2,
+      "master_glb": "https://content.spaces.wondavr.com/content/4f4412f0-7520-11f0-a29e-47ced93f2ad0/6897457f4dd25e587866ef12_base-Morphs-noTextureAtlas.glb"
+     }
+    }
+   },
+   "male": {
+    "thin": {
+     "top": {
+      "client_npc_id": "6b17c25f-f520-4583-bbe8-fb67e1ede4b9",
+      "rpm_body_shape": 0,
+      "master_glb": "https://content.spaces.wondavr.com/content/6b17c25f-f520-4583-bbe8-fb67e1ede4b9/697607c105b43df7aa2bcf53_base-Morphs-noTextureAtlas.glb",
+      "note": "Lab preset Male007_Pullover-large"
+     },
+     "rest": {
+      "client_npc_id": "d0edea60-aed7-11f0-8296-d123f21cdaca",
+      "rpm_body_shape": 0,
+      "master_glb": "https://content.spaces.wondavr.com/content/d0edea60-aed7-11f0-8296-d123f21cdaca/68f81a86c794573238361165_base-Morphs-noTextureAtlas.glb"
+     }
+    },
+    "medium": {
+     "top": {
+      "guess": {
+       "from": [
+        "thin"
+       ],
+       "ref": "tshirt"
+      }
+     },
+     "rest": {
+      "client_npc_id": "ff33d5c0-2895-11ef-a48e-63e43d4126ba",
+      "rpm_body_shape": 1,
+      "master_glb": "https://content.spaces.wondavr.com/content/ff33d5c0-2895-11ef-a48e-63e43d4126ba/66695b6e3e4908f3f8f9c479_base-Morphs-noTextureAtlas.glb"
+     }
+    },
+    "large": {
+     "top": {
+      "guess": {
+       "from": [
+        "thin"
+       ],
+       "ref": "tshirt"
+      }
+     },
+     "rest": {
+      "client_npc_id": "d2031c30-632e-11f0-8cf5-cbdfc7b84684",
+      "rpm_body_shape": 2,
+      "master_glb": "https://content.spaces.wondavr.com/content/d2031c30-632e-11f0-8cf5-cbdfc7b84684/68792a8220c037181279a817_base-Morphs-noTextureAtlas.glb"
+     }
+    }
+   }
+  }
+ },
+ "shirt": {
+  "label": "Shirt",
+  "note": "Business shirt and trousers, RPM fixed sets: women outfit-classic-06-v2-f (Female020_Shirt's), men outfit-classic-07-v2-m (Male018_Shirt's), each with its own matching trousers and shoes (the set trims the body under the clothes, so top, bottom, shoes and body come from the same avatar at each size). Same mesh as classic-04/05 (women) and classic-06 (men): those colourways can serve as sources. Shapes checked on the trousers' hip size (10 Dec 2026): the sheet had Male018 at 0 (really 1) and the men's classic-06/07 'level 1' rows at 1 (really 2).",
+  "sources": {
+   "female": {
+    "thin": {
+     "client_npc_id": "1a08ff00-cca6-11f0-88a7-436afecf54f8",
+     "name": "rpm_2025-11-28T22:03",
+     "rpm_body_shape": 0,
+     "master_glb": "https://content.spaces.wondavr.com/content/1a08ff00-cca6-11f0-88a7-436afecf54f8/692a1bc948062250a45fe0ed_base-Morphs-noTextureAtlas.glb"
+    },
+    "medium": {
+     "client_npc_id": "0bd58032-b3ba-4aac-90b1-e3257f44a210",
+     "name": "Female020_Shirt",
+     "rpm_body_shape": 1,
+     "master_glb": "https://content.spaces.wondavr.com/content/0bd58032-b3ba-4aac-90b1-e3257f44a210/6976775303a4ddc18235feea_base-Morphs-noTextureAtlas.glb"
+    },
+    "large": {
+     "client_npc_id": "d0bb9b80-aa10-11f0-aa8b-eb10bc8eb15e",
+     "name": "rpm_2025-10-15T21:49",
+     "rpm_body_shape": 2,
+     "master_glb": "https://content.spaces.wondavr.com/content/d0bb9b80-aa10-11f0-aa8b-eb10bc8eb15e/68f015fc06dff28ec9ff4480_base-Morphs-noTextureAtlas.glb"
+    }
+   },
+   "male": {
+    "thin": {
+     "client_npc_id": "cb59c4c0-e8e8-11f0-ba2e-4325e5db0e70",
+     "name": "Ethan_2026-01-03T21:11",
+     "rpm_body_shape": 0,
+     "master_glb": "https://content.spaces.wondavr.com/content/cb59c4c0-e8e8-11f0-ba2e-4325e5db0e70/695985291c1817592c25c927_base-Morphs-noTextureAtlas.glb"
+    },
+    "medium": {
+     "client_npc_id": "dfc1c45a-29bd-40a6-89db-514f2319bc68",
+     "name": "Male018_Shirt",
+     "rpm_body_shape": 1,
+     "master_glb": "https://content.spaces.wondavr.com/content/dfc1c45a-29bd-40a6-89db-514f2319bc68/6976054037816994176ef0ad_base-Morphs-noTextureAtlas.glb"
+    },
+    "large": {
+     "client_npc_id": "17067f50-7e84-11f0-8395-ed33e189e1e1",
+     "name": "rpm_2025-08-21T11:43",
+     "rpm_body_shape": 2,
+     "master_glb": "https://content.spaces.wondavr.com/content/17067f50-7e84-11f0-8395-ed33e189e1e1/68a704464dd25e58788208ac_base-Morphs-noTextureAtlas.glb"
+    }
+   }
+  }
  }
 }

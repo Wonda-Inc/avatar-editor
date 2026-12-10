@@ -30,11 +30,11 @@ function thumbEl(sheet, id) {
 // preset's own one is); without one, the preset's own head shot.
 const PICKERS = {
   avatar: { sheet: () => "presets", key: (o) => o.text, shape: "portrait", groups: true },
-  faceshape: { sheet: () => "faces_" + sexKey(), key: (o) => o.value || o.dataset.thumb, fallback: "presets_head", shape: "square" },
-  brows: { sheet: () => "brows_" + sexKey(), key: (o) => o.value || o.dataset.thumb, shape: "wide" },
-  glasses: { sheet: () => "glasses", key: (o) => (o.value === "none" ? "none" : o.value || o.dataset.thumb), shape: "wide" },
-  hairstyle: { sheet: () => "hair_" + sexKey(), key: (o) => o.value || o.dataset.thumb, fallback: "presets_head", shape: "square" },
-  beardstyle: { sheet: () => "beards", key: (o) => o.value || o.dataset.thumb, shape: "square" },
+  faceshape: { sheet: () => "faces_" + sexKey(), key: (o) => o.value || o.dataset.thumb, fallback: "presets_head", shape: "square", below: true },
+  brows: { sheet: () => "brows_" + sexKey(), key: (o) => o.value || o.dataset.thumb, shape: "wide", below: true },
+  glasses: { sheet: () => "glasses", key: (o) => (o.value === "none" ? "none" : o.value || o.dataset.thumb), shape: "wide", below: true },
+  hairstyle: { sheet: () => "hair_" + sexKey(), key: (o) => o.value || o.dataset.thumb, fallback: "presets_head", shape: "square", below: true },
+  beardstyle: { sheet: () => "beards", key: (o) => o.value || o.dataset.thumb, shape: "square", below: true },
 };
 
 // same-shape hairstyles share one thumbnail (labels.js sameShape): the first member that has one
@@ -47,8 +47,11 @@ function resolve(sheet, key) {
   return (g && g.find((x) => S.ids[x] !== undefined)) || key;
 }
 
+// Captions drop the picker's own word (Elie, 8 Dec 2026): "B · thin arch" under Brows, not "Brows B · thin arch".
+// The summary chips keep the full name.
+const OBVIOUS = /^(Brows|Face) (?=[A-Z] · )/;
 function caption(o) {
-  const name = (o.label || o.text).replace(/ \(preset\)$/, "");
+  const name = (o.label || o.text).replace(/ \(preset\)$/, "").replace(OBVIOUS, "");
   const cap = document.createElement("span");
   cap.className = "tc";
   if (/ \(preset\)$/.test(o.label || o.text)) {
@@ -154,7 +157,10 @@ function build(id) {
     let th = thumbEl(sheet, key);
     if (th.classList.contains("th-none") && P.fallback && !o.value) th = thumbEl(P.fallback, state.avatarName);
     b.title = o.label || o.text;
-    b.append(th, caption(o));
+    const ov = document.createElement("span"); // caption on the picture (Elie, 8 Dec 2026): every tile the same size
+    ov.className = "ov";
+    ov.append(caption(o));
+    b.append(th, ov);
     b.onclick = () => {
       if (sel.value === o.value) return;
       sel.value = o.value;
@@ -194,6 +200,7 @@ function build(id) {
   }
   grid.replaceChildren(frag);
   grid.classList.toggle("grouped", !!P.groups);
+  grid.classList.toggle("below", !!P.below); // face shape, brows, glasses, hair, beards: caption under the picture (only presets and outfits have it on the picture)
 }
 
 // pressed state follows the select's value (also after Undo/Redo, preset changes, programmatic changes)
@@ -207,6 +214,82 @@ export function sync() {
     });
   }
   outfitThumbs();
+  filterOutfits();
+}
+
+// Outfit tab: group tabs like the presets' (Elie, 8 Dec 2026): All · Healthcare · Business · Everyday. Each kit tile
+// says its group in data-group (both index.html); the "Preset outfit" tile shows under All and under its preset's own
+// group (a Business preset's suit counts as a Business outfit). Business has no kit yet: an empty tab says so.
+const OUTFIT_GROUPS = ["", "Healthcare", "Business", "Everyday"];
+let outfitGroup = "";
+const groupKey = (g) => (g || "").replace(/ clothes$/i, "");
+function presetGroupOf() {
+  const sel = byId("avatar"), o = sel && sel.selectedOptions[0];
+  return groupKey(o && o.parentElement && o.parentElement.tagName === "OPTGROUP" ? o.parentElement.label : "");
+}
+function buildOutfitTabs() {
+  const tiles = document.querySelector("#row-outfit .tiles");
+  if (!tiles || byId("outfit-groups")) return;
+  const box = document.createElement("div");
+  box.id = "outfit-groups";
+  box.className = "ptabs";
+  box.setAttribute("role", "tablist");
+  box.setAttribute("aria-label", "Outfit groups");
+  box.append(
+    ...OUTFIT_GROUPS.map((l, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.id = "otab-" + i;
+      b.dataset.group = l;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-controls", "outfit-tiles");
+      b.textContent = l || "All";
+      b.title = l ? l + " outfits" : "All outfits";
+      b.onclick = () => {
+        outfitGroup = l;
+        filterOutfits();
+      };
+      b.onkeydown = (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const t = byId("otab-" + ((i + d + OUTFIT_GROUPS.length) % OUTFIT_GROUPS.length));
+        t.click();
+        t.focus();
+      };
+      return b;
+    }),
+  );
+  tiles.id = "outfit-tiles";
+  tiles.setAttribute("role", "tabpanel");
+  tiles.before(box);
+  const empty = document.createElement("p");
+  empty.className = "hint outfit-empty";
+  empty.id = "outfit-empty";
+  empty.hidden = true;
+  tiles.after(empty);
+  filterOutfits();
+}
+function filterOutfits() {
+  const box = byId("outfit-groups");
+  if (!box) return;
+  const pg = presetGroupOf();
+  box.querySelectorAll("[role=tab]").forEach((b) => {
+    const on = b.dataset.group === outfitGroup;
+    b.setAttribute("aria-selected", String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  byId("outfit-tiles").setAttribute("aria-labelledby", "otab-" + OUTFIT_GROUPS.indexOf(outfitGroup));
+  let n = 0;
+  document.querySelectorAll("#row-outfit [data-outfit]").forEach((b) => {
+    const g = b.dataset.outfit ? b.dataset.group || "" : pg;
+    const show = !outfitGroup || g === outfitGroup;
+    b.classList.toggle("tab-off", !show);
+    if (show) n++;
+  });
+  const e = byId("outfit-empty");
+  e.hidden = n > 0;
+  if (!n) e.textContent = `No ${outfitGroup.toLowerCase()} outfits yet. ` + (outfitGroup === "Business" ? "For a suit or a shirt, pick a Business preset and keep its own outfit." : "");
 }
 
 // Outfit tab: the four outfit tiles get pictures (the preset's own clothes = its bust shot)
@@ -220,6 +303,13 @@ function outfitThumbs() {
     if (old) old.remove();
     const v = b.dataset.outfit;
     b.prepend(v ? thumbEl("outfits_" + sexKey(), v) : thumbEl("presets", state.avatarName));
+    if (!b.querySelector(":scope > .ov")) {
+      // name, subtitle and greyed reason go on the picture (8 Dec 2026)
+      const ov = document.createElement("span");
+      ov.className = "ov";
+      ov.append(...b.querySelectorAll(":scope > .tn, :scope > .ts, :scope > .why"));
+      b.append(ov);
+    }
   });
 }
 
@@ -252,4 +342,5 @@ export function initTiles() {
   const s = byId("preset-search");
   if (s) s.addEventListener("input", () => build("avatar"));
   outfitThumbs();
+  buildOutfitTabs();
 }
